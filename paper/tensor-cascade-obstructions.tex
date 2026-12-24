@@ -1,0 +1,861 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[a4paper,textwidth=154mm,top=26mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{tikz,fancyhdr,titlesec}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{123852}
+\definecolor{sea}{HTML}{006666}
+\definecolor{rust}{HTML}{A14824}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+ pdftitle={Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades},
+ pdfauthor={Pauli Rikula}]{hyperref}
+\titleformat{\section}{\color{ink}\large\bfseries}{\thesection}{.75em}{}
+\titleformat{\subsection}{\color{ink}\normalsize\bfseries}{\thesubsection}{.75em}{}
+\titlespacing*{\section}{0pt}{2.0ex plus .6ex minus .3ex}{.85ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .6ex minus .3ex}{.6ex}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}P. Rikula}
+\fancyhead[R]{\small\color{ink}Tensor filtrations and digital filter cascades}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\fulltitle}{Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades}
+\setlength{\parskip}{2pt plus .6pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=8000 \clubpenalty=8000
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Local-to-Global Obstructions in Tensor\\[4pt]
+Filtrations and Digital Filter Cascades\par}
+\vspace{10pt}
+{\large Pauli Rikula\par}
+\vspace{4pt}
+{\small Research draft \enspace$\cdot$\enspace 24 December 2026\par}
+\end{center}
+\begin{abstract}
+A tensor order may admit new factor lengths after every deletion and still
+admit no lengths on the full grid. An initialized filter cascade may admit
+a sequence of swaps at every prime and still admit no sequence through
+integer states. We give an exact connection between these failures.
+For any finite family of feasible test sets closed under restriction,
+we construct a graph of one-dimensional rational coordinate changes
+whose routes realize precisely that family at designated primes.
+Every maximal feasible set requires a distinct route support.
+A strict \(4\times4\) tensor order requires eight such supports and
+eight intermediate vertices.
+For three first-order sections with
+arbitrary positive rational pole odds, two fixed routes with signed
+integer multipliers suffice to reverse every compatible endpoint pair.
+For odds \(2,3,10\) we give the exact congruences for unsplit reversal
+and exhibit a pair that requires both branches.
+We give a gcd criterion for scalar splits and separate them from
+coordinate splitting and intermediate recombination. Lean~4 proofs accompany the discrete results.
+\end{abstract}
+
+\section{One witness for several tests}\label{sec:intro}
+
+Which tests can share a witness? For a tensor filtration a witness is
+a pair of length lists. For an initialized cascade it is a path through
+labelled section orders. The two examples reduce to adding four
+inequalities and checking two first swaps, respectively.
+
+Let \(U\) be a finite set of labels. A \emph{restriction family} is a
+nonempty collection \(\F\subseteq 2^U\) closed under taking subsets.
+A \emph{facet} is an inclusion-maximal member. In the tensor problem a
+label denotes one row or column. A subset specifies the rectangle on
+which one pair of score lists must work. In the arithmetic problem a label
+denotes a prime. A subset specifies the primes at which one route must
+work simultaneously. Write \(A(S,w)\) if \(w\) works on \(S\).
+The strongest failure considered here is
+\[
+  \bigl(\forall S\subsetneq U\ \exists w\ A(S,w)\bigr)
+   \quad\text{and}\quad
+  \neg\exists w\ A(U,w).
+\]
+For tensors, a restriction imposes all comparisons whose cells survive
+together. A single level retains no cell at all. For routes,
+\(A(S,w)\) is a conjunction of individual prime tests on the same path.
+
+Theorem~\ref{thm:transfer} realizes the \emph{entire} restriction family
+by scalar charts. The construction uses freely chosen intermediate charts.
+Section~\ref{sec:cascade} then imposes the much stronger requirement that
+each move be an adjacent exchange of physical filter sections. In this
+setting every prime separately admits a route for all compatible states.
+Theorem~\ref{thm:three} gives a uniform two-branch split for reversal.
+Theorem~\ref{thm:hex} proves sharpness. Theorems~\ref{thm:scalar} and~\ref{thm:diamond}
+explain how the answer changes when states can be split.
+
+\subsection{Relation to previous work}
+
+Finite additive measurement treats comparisons as linear inequalities
+\cite{Scott1964,Slinko2009}. Fishburn studies the number of comparisons
+needed for cancellation on two finite factors \cite{Fishburn2001}. We ask
+which \emph{levels} a witness must use. Strict additive tableaux also
+occur in the theory of coherent monotone paths
+\cite[Theorem~5]{BlackSanyal2024}. Our cascade paths carry an
+initialized state whose integrality is tested at each permutation.
+
+Wheeler's prime divisor complex records sets of primes dividing a common
+integer \cite[Definition~2.5]{Wheeler2017}. The construction below takes
+complements of prime supports to record which primes allow a given
+coordinate change. We use this elementary encoding to distinguish a
+single route from a family of routes whose integer multiples recombine.
+
+In digital implementation, section ordering has been studied for
+roundoff control \cite{LiuPeled1975}, and retiming raises the problem of
+preserving initial behavior \cite{MaheshwariSapatnekar1999}. Here a change
+of order occurs with the clock stopped. We prescribe the exact rational
+state transport and test integrality at the visited orders. No rounding,
+reset or intervening input sample is allowed.
+
+\section{Marked diagonal tensor filtrations}\label{sec:tensor}
+
+Take orthogonal bases \(e_i\) and \(f_j\), with positive squared lengths
+\(a_i\) and \(b_j\). The squared length of \(e_i\otimes f_j\) is \(a_i b_j\).
+At threshold \(h\) take the span of the marked axes of squared length at
+most \(h\). We retain the order of the stages and the labels that enter
+together. Thus a table \(T\) of ranks, with ties allowed, is realizable
+precisely when
+\begin{equation}\label{eq:fits}
+ T_{ij}\le T_{k\ell}
+ \quad\Longleftrightarrow\quad
+ r_i+c_j\le r_k+c_\ell
+\end{equation}
+for every pair of cells, with \(r_i=\log_2 a_i\), \(c_j=\log_2 b_j\).
+We use the same definition on a restriction to selected rows and columns.
+The condition is vacuous if one of the selected axes is empty.
+
+Integer scores suffice. Ties impose homogeneous linear equations with
+integer coefficients. Elimination gives their real solution space a
+basis with rational coordinates. Approximate the coefficients of a
+real solution in this basis by rationals closely enough to preserve the
+finitely many strict inequalities. Clearing denominators by a positive
+factor and translating the two lists independently gives nonnegative
+integer scores. Conversely, use squared lengths \(2^{r_i}\) and \(2^{c_j}\).
+This argument concerns marked orthogonal axes throughout.
+
+\subsection{Balanced comparisons and category equations}
+
+Write \(x\to y\) when the rank of cell \(x\) is at most that of cell \(y\).
+A list of arrows is \emph{balanced} if its tails and heads have the same
+multiset of row indices and the same multiset of column indices. Repeated
+arrows count repeatedly.
+
+\begin{lemma}[Cancellation]\label{lem:cancel}
+A balanced list of forward arrows containing a strict arrow rules out
+a realization.
+\end{lemma}
+\begin{proof}
+Sum the score inequalities along the list. Balance makes the two sums
+identical. A strict term would make the first sum strictly smaller.
+\end{proof}
+
+We use a small fragment of \emph{category equations} to specify what the
+comparison test reads. A term has a set of directed edges and two exposed
+interfaces. The atom \(C(x)\) exposes \(x\) at both ends. The product
+\(A*B\) retains the outer interfaces and adds all edges from the right
+interface of \(A\) to the left interface of \(B\), keeping the old edges.
+The sum \(A+B\) takes unions. Discard \(A-B\) takes set differences in
+each component. We close the interfaces after assembling the edges, so
+equality of the resulting terms means equality of edge sets. Write \(0\)
+for the closed empty term.
+
+Let \(K\) contain all weak comparisons, \(D\) the union of \(C(x)*C(y)\)
+over the proposed list, and \(D^{\rm rev}\) the union with endpoints
+exchanged. The two graph tests in Lemma~\ref{lem:cancel} are exactly
+\begin{equation}\label{eq:ce}
+                 D-K=0,\qquad D^{\rm rev}-K\ne 0.
+\end{equation}
+The first checks that every requested comparison belongs to the order. The second detects a
+missing reverse comparison. We check balance on the list before taking
+unions. In particular, duplicating one request can destroy balance
+without changing either equation. Similarly, a circuit term specifies
+wiring and needs a gate table to determine its action on signals. The
+graph sum above is set union. The sums of states in
+Section~\ref{sec:scalar} are ordinary vector addition.
+For a categorical treatment of linear signal maps and relations see
+Baez and Erbele \cite{BaezErbele2015}.
+
+\subsection{A rectangle requiring every level}
+
+\begin{theorem}[Deletion obstruction]\label{thm:tensor}
+The following strict rank table is realizable on a selected rectangle
+if and only if a row or a column is missing.
+\[
+ T=\begin{pmatrix}
+ 1&2&5&7\\
+ 3&4&6&8\\
+ 9&11&13&14\\
+ 10&12&15&16
+ \end{pmatrix}.
+\]
+On every proper rectangle the surviving scores can be chosen strictly
+increasing and nonnegative on each factor.
+\end{theorem}
+\begin{proof}
+Denote the cell in row \(i\), column \(j\) by \(ij\). The four arrows
+\[
+ 12\longrightarrow21,\qquad 23\longrightarrow14,\qquad
+ 34\longrightarrow43,\qquad 41\longrightarrow32
+\]
+compare ranks \(2<3,\ 6<7,\ 14<15,\ 10<11\). Each level occurs once on
+each side. In the notation of~\eqref{eq:ce}, close the term
+\[
+ D=C(12)*C(21)+C(23)*C(14)+C(34)*C(43)+C(41)*C(32).
+\]
+Here \(D-K=0\) while \(D^{\rm rev}-K=D^{\rm rev}\ne0\).
+Lemma~\ref{lem:cancel} applies.
+
+For a single deletion take the following scores, listed in the original
+order of surviving levels. Each line covers either of two deletions.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Omitted level & Row scores & Column scores\\
+\midrule
+Row 1 or 2 & \(0,8,10\) & \(0,3,6,7\)\\
+Row 3 or 4 & \(0,2,10\) & \(0,1,4,7\)\\
+Column 1 or 2 & \(0,1,8,11\) & \(0,4,6\)\\
+Column 3 or 4 & \(0,3,10,11\) & \(0,2,6\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reading the surviving cells in rank order gives the following sums,
+one line per pair of deletions.
+\[
+\begin{array}{l}
+ 0,3,6,7,8,10,11,13,14,15,16,17,\\
+ 0,1,2,3,4,6,7,9,10,11,14,17,\\
+ 0,1,4,5,6,7,8,11,12,14,15,17,\\
+ 0,2,3,5,6,9,10,11,12,13,16,17 .
+\end{array}
+\]
+These increasing lists verify~\eqref{eq:fits} on all eight deletions.
+Every proper rectangle inherits one of the witnesses by restriction.
+\end{proof}
+
+The choice of \(4\times4\) exhibits full support on both axes with four
+comparisons. We make no minimality claim about the shape. The arrows
+also satisfy the disjoint-set obstruction of Araujo et al.\
+\cite[Proposition~2.1]{AraujoEtAl2023}. The general list test in
+Lemma~\ref{lem:cancel} needs only the forward implication of cancellation.
+
+\section{Realizing a restriction family by routes}\label{sec:transfer}
+
+For a prime \(p\), write \(\Z_{(p)}\) for the rational numbers whose
+reduced denominators are prime to \(p\). We call such numbers
+\(p\)-integral. A scalar chart with weight \(d\in\Z_{>0}\) records a
+common state \(x\) as \(x/d\). A change of charts preserves \(x\).
+Starting and ending with the identity chart, a path through this
+intermediate chart carries the unit state \(1\) at \(p\) precisely when
+\(p\nmid d\). The same test works for carrying \emph{every} integer state
+at \(p\), by linearity.
+
+Choose distinct primes \(p_i\) for \(i\in U\). The support of a route is
+the set of labels \(i\) at which every chart along it accepts the unit
+state at \(p_i\). A route works on \(S\) if its support contains \(S\).
+No agreement of the denominators at different vertices is required.
+
+\begin{theorem}[Restriction and route supports]\label{thm:transfer}
+Every finite restriction family \(\F\) is realized by a directed graph
+of scalar charts with two identity endpoints. More precisely, for every
+\(S\subseteq U\),
+\[
+ S\in\F\quad\Longleftrightarrow\quad
+ \text{one route works at all \(p_i\) with \(i\in S\)} .
+\]
+One two-edge route per facet suffices. In every realization by route
+supports, each facet must occur as an actual support.
+\end{theorem}
+\begin{proof}
+For each facet \(B\) put a separate vertex between the source and the
+target, with weight
+\begin{equation}\label{eq:face}
+                       d_B=\prod_{i\in U\setminus B}p_i .
+\end{equation}
+Use only the two edges through each such vertex. Unique prime divisibility
+gives \(p_i\nmid d_B\) exactly for \(i\in B\). The empty product is one.
+Every feasible subset extends to a facet by finiteness. Conversely every
+subset of a facet is feasible. This proves the equivalence.
+
+For necessity let a route work on a facet \(B\) in any realization.
+Its entire support \(A\) is feasible, since this same route works on
+\(A\). Now \(B\subseteq A\) and maximality gives \(A=B\).
+\end{proof}
+
+The proof counts distinct supports. Different routes may share vertices.
+The same encoding can be read in Wheeler's notation by attaching \(\prod_{i\in B}p_i\) to \(B\). Dividing the product
+of \emph{all} label primes by this integer gives~\eqref{eq:face}.
+
+For any table in Section~\ref{sec:tensor} take \(U\) to be the disjoint
+union of row and column labels. Feasibility in~\eqref{eq:fits} is closed
+under restriction. Theorem~\ref{thm:tensor} gives the particularly simple
+case
+\[
+  \F=2^U\setminus\{U\}, \qquad |U|=8 .
+\]
+Thus eight supports are necessary and sufficient. Assign primes
+\(2,3,5,7\) to the rows and \(11,13,17,19\) to the columns. Route \(i\)
+has chart \(x\mapsto x/p_i\). It passes precisely the tests other than
+\(i\). Any seven designated primes can share a route. All eight cannot.
+
+\begin{corollary}[Sharp vertex count]\label{cor:eight}
+Every chart graph with identity endpoints realizing this table's restriction family by testing
+the unit state at the eight designated primes needs at least eight
+intermediate vertices, even when routes share vertices.
+\end{corollary}
+\begin{proof}
+For each label \(i\), choose a path passing every test except \(i\).
+Some visited vertex must reject \(i\), since a path passing every test
+is impossible. That vertex accepts all other labels. The identity
+endpoints cannot be that vertex, and different \(i\)'s require different
+vertices. The eight charts above attain the bound.
+\end{proof}
+The same vertex bound holds with eight replaced by the size of any
+nonempty label set whose feasible subsets are precisely the proper ones. The construction preserves joint feasibility. It does not
+identify a numerical tensor score with a filter state.
+
+\section{Scalar recombination on a fixed set of routes}\label{sec:scalar}
+
+We now fix a finite directed graph and a rational invertible \(n\times n\)
+matrix \(P_v\) at each vertex \(v\). In common coordinates \(w\in\Q^n\)
+the physical state is \(P_vw\), and traversing \(u\to v\) acts by
+\(P_vP_u^{-1}\). Products telescope. For source \(s\) and target \(t\)
+define the additive groups
+\[
+  G_v=\{w:P_vw\in\Z^n\},\qquad E=G_s\cap G_t,\qquad
+  L_q=\bigcap_{v\in q}G_v .
+\]
+Here \(q\) is a path from \(s\) to \(t\), endpoints included. A state
+is routable on \(q\) precisely when it belongs to \(L_q\). Erasing a
+cycle only removes tests because the common state is fixed. It therefore
+suffices to consider simple paths for existence and for sums of domains.
+
+Fix a finite list \(H=(h_1,\ldots,h_m)\) of common states in \(E\).
+It can consist of one initial state or generate the entire endpoint
+group. Such a finite generating list exists. In source coordinates
+\(E\) is a subgroup of \(\Z^n\) containing \(D\Z^n\) for any positive
+common denominator \(D\) of \(P_tP_s^{-1}\). Take the \(D\)-multiples
+of the coordinate vectors and one representative of each residue class
+met by the subgroup.
+
+For every route \(q\), let \(d_q\) be the least common multiple of the
+reduced positive denominators of every coordinate of \(P_vh_j\), for all
+\(v\in q\) and all \(j\). Set the empty lcm to one. For each integer \(a\),
+\begin{equation}\label{eq:weight}
+ a h_j\in L_q\text{ for every }j
+ \quad\Longleftrightarrow\quad d_q\mid a .
+\end{equation}
+Indeed a coordinate \(u/v\), with \(v>0\), imposes
+\(v/\gcd(v,|u|)\mid a\). If \(H\) generates \(E\), \(d_q\) is the
+least positive integer annihilating the quotient \(E/L_q\). This
+description also shows independence from the chosen generators.
+
+A \emph{scalar split} on a nonempty finite list of routes \(Q\) chooses
+one integer \(a_q\) per route. On input \(w\) the branch on \(q\) carries
+\(a_qw\). At the target we add the branches, obtaining
+\((\sum_q a_q)P_tw\). We require each coefficient to work on all of \(H\).
+Negative coefficients and zero coefficients are allowed. No clock ticks
+occur between splitting and recombination.
+
+\begin{theorem}[Scalar split criterion]\label{thm:scalar}
+The attainable total multipliers are exactly \(g\Z\), where
+\(g=\gcd_{q\in Q}d_q\). In particular the following are equivalent.
+\begin{enumerate}
+\item A scalar split of total one works uniformly on \(H\).
+\item For every prime \(p\), one route in \(Q\) is \(p\)-integral on every
+      member of \(H\). The route may depend on \(p\).
+\item The route weights have greatest common divisor one.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By~\eqref{eq:weight} the attainable totals form
+\(\sum_q d_q\Z\). Each is divisible by \(g\). Euclidean division,
+followed by back substitution, expresses the gcd of two numbers as
+their integer linear combination. Iterating gives \(g\) itself and hence
+every multiple. A prime fails the second condition precisely when it
+divides every \(d_q\), equivalently when it divides \(g\). Every integer
+greater than one has a prime divisor.
+\end{proof}
+
+\begin{corollary}[Minimum number of branches]\label{cor:cover}
+For the graph of Theorem~\ref{thm:transfer}, a nonempty selection of
+routes admits a scalar split of total one on \(\Z\) if and only if the
+corresponding facets cover \(U\). Thus the minimum number of active
+branches equals the minimum size of a nonempty facet cover, whenever a
+cover exists.
+\end{corollary}
+\begin{proof}
+Use \(H=(1)\). A designated prime divides all selected weights exactly
+when its label is omitted from the union. Other primes divide none.
+Apply Theorem~\ref{thm:scalar} and remove any zero coefficients.
+\end{proof}
+
+For the eight routes above, every pair of distinct facets covers \(U\).
+A single route never does. The routes with weights \(3\) and \(2\)
+already give the split \(3-2=1\). This recovers the unit state in the
+chart graph. It gives no factor lengths for the original table.
+The gap can be arbitrarily large in general chart graphs. If \(U\) has
+\(m\ge2\) elements and the facets are its \(m\) singletons, every route
+is required for a split.
+
+\section{Exchanging initialized digital filter sections}\label{sec:cascade}
+
+\subsection{The state change forced by a clock tick}
+
+A first-order section with rational pole \(\alpha\in(0,1)\) has positive
+odds \(a=\alpha/(1-\alpha)\). Its register stores its most recent output.
+With stored value \(u\) and current input \(x\), it writes
+\[
+         T_a(u,x)=\frac{x+a u}{1+a}.
+\]
+It passes the new value to the next section in the same tick.
+For two successive sections of odds \(a,b\), the updated state is
+\[
+  F_{ab}((u,v),x)=(U,V),\qquad U=T_a(u,x),\quad V=T_b(v,U).
+\]
+The reported output is \(V\). Section labels move with their odds.
+A proposed state change \(f\) must intertwine \(F_{ab}\) and \(F_{ba}\)
+for all initial states and all inputs and preserve the reported output.
+
+\begin{lemma}[Forced exchange]\label{lem:swap}
+The unique such function on rational states is
+\begin{equation}\label{eq:swap}
+             M_{ab}(u,v)=\bigl(v+(a/b)(u-v),\,v\bigr).
+\end{equation}
+Its inverse is \(M_{ba}\).
+\end{lemma}
+\begin{proof}
+Every rational pair \((U,V)\) occurs as the result of a tick. For instance
+choose \(u=0\), \(x=(1+a)U\) and \(v=((1+b)V-U)/b\). Intertwining and
+output preservation therefore force \(f(u,v)_2=v\) everywhere.
+Write \(f(u,v)=(r,v)\). Equality of the two new last outputs, after
+multiplication by \((1+a)(1+b)\), gives
+\[
+ x+a u+b(1+a)v=x+b r+a(1+b)v .
+\]
+Equivalently \(b(r-v)=a(u-v)\), which determines \(r\).
+Conversely let \(r\) be this value and \(R=T_b(r,x)\). The same equality
+gives a common new last output \(V\). Then
+\(b(R-V)=a(U-V)\), by substitution of \(U,R,V\).
+This gives the required intertwining and proves sufficiency. Interchanging
+\(a,b\) in~\eqref{eq:swap} gives the inverse.
+\end{proof}
+
+The lemma implies equality of the future output sequence by induction on
+ticks. In a larger cascade the pair receives the same upstream signal and
+passes the same downstream signal. During a rewrite the clock remains
+stopped. An integral move requires \(u,v,r\in\Z\) in the displayed
+relation. It need not preserve integrality on future ticks.
+
+\subsection{Common coordinates and local routes}
+
+For an order \(\sigma\) of \(n\) labelled sections, let row \(i\) of
+\(P_\sigma\) consist of the coefficients, in ascending degree and padded
+to length \(n\), of
+\[
+           R_i(z)=\prod_{j>i}(1+a_{\sigma(j)}z),
+\]
+where \(a_k\) is the odds of label \(k\). The degrees \(n-i\) are
+distinct and all leading coefficients are nonzero. Thus these rows are
+a basis. For a common coordinate column \(w\) the physical registers are
+\(P_\sigma w\). Exchanging adjacent odds \(a,b\) replaces the pair of
+rows \(((1+bz)R,R)\) by \(((1+az)R,R)\), with \(R\) the common suffix.
+The first new row is the second old row plus \(a/b\) times the difference.
+All other rows are unchanged. This is exactly~\eqref{eq:swap}. It proves
+path independence for every finite word of swaps.
+
+Fix a prime \(p\). For a nonzero rational \(a\), write \(v_p(a)\) for
+the exponent of \(p\) in its numerator minus that in its denominator.
+Rank labels by increasing \(v_p(a)\), breaking ties by a fixed label
+order. Call an order accepted if all states under consideration have
+\(p\)-integral coordinates there.
+
+\begin{lemma}[Descent paths]\label{lem:sort}
+Let \(A\) be a collection of orders of the same \(n\) labels, closed
+under exchanging adjacent inverted ranks. Any two elements of \(A\)
+can be connected within \(A\) by at most \(n(n-1)\) adjacent exchanges.
+\end{lemma}
+\begin{proof}
+Sort the tail recursively and insert the first rank into the sorted
+tail by adjacent exchanges. Each step removes an inversion. The cost is
+at most \(0+1+\cdots+(n-1)\). Both orders reach the unique sorted list.
+Follow the first sorting path and retrace the second one.
+\end{proof}
+
+For the chosen ranking an inverted adjacent pair satisfies
+\(v_p(a)\ge v_p(b)\), so \(a/b\in\Z_{(p)}\).
+Formula~\eqref{eq:swap} preserves \(p\)-integrality at that step,
+simultaneously for all the states. Hence the accepted orders satisfy
+Lemma~\ref{lem:sort}. Traversing the second path backwards is valid on
+these states because each order on it has already been checked in the
+same common coordinates. The inverse need not preserve the whole local
+grid.
+
+In particular, choose generators of the integral endpoint group \(E\).
+At each prime some path accepts all of them. There are finitely many
+simple paths, and cycle erasure preserves acceptance. Applying
+Theorem~\ref{thm:scalar} to these paths gives a uniform scalar split on
+\(E\) for any two orders of the labelled cascade. The bound in Lemma~\ref{lem:sort} applies to each local route. A single
+integral route may fail to exist, as the next example shows.
+
+\subsection{Two branches suffice for any three-section reversal}
+
+For three labels the two shortest words suffice for a uniform scalar
+split. Their weights can be bounded before computing the endpoint
+group, using just the ratio of the first two odds.
+
+\begin{theorem}[Uniform reversal]\label{thm:three}
+Let the three positive rational odds in order \(012\) be \(a,b,c\).
+Write \(a/b=A/B\) with \(A,B\) positive coprime integers.
+For every compatible integral endpoint pair at \(012\) and \(210\),
+the word through \(102,120\) carries the pair multiplied by \(B\).
+The word through \(021,201\) carries it multiplied by \(A\).
+Consequently two fixed routes and two fixed integer multipliers of
+sum one suffice on the entire endpoint group.
+\end{theorem}
+\begin{proof}
+Use common coordinates \((X,Y,Z)\). The endpoints have the forms
+\(s=(s_1,s_2,X)\), \(t=(t_1,t_2,X)\), where
+\[
+\begin{array}{ll}
+s_1=X+(b+c)Y+bcZ, & s_2=X+cY,\\
+t_1=X+(a+b)Y+abZ, & t_2=X+aY.
+\end{array}
+\]
+Only two additional register values occur on the two words. Write
+\[
+       U=X+(a+c)Y+acZ,\qquad V=X+bY .
+\]
+The suffix formula gives all intermediate states directly.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Word & First intermediate state & Second intermediate state\\
+\midrule
+\(012,102,120,210\) & \((U,s_2,X)\) & \((U,t_2,X)\)\\
+\(012,021,201,210\) & \((s_1,V,X)\) & \((t_1,V,X)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At integral endpoints the upper word therefore tests just \(U\), the
+lower just \(V\). The first exchange of the upper word and the
+\emph{last} exchange of the lower word give
+\begin{equation}\label{eq:cross}
+     B(U-s_2)=A(s_1-s_2),\qquad A(V-X)=B(t_2-X).
+\end{equation}
+Thus \(BU\) and \(AV\) are integers. Choose \(m,n\in\Z\) with
+\(mB+nA=1\). On the upper word carry \(mB\,s\), and on the lower
+carry \(nA\,s\). The two results add to \(t\), with the same multipliers
+for all compatible endpoint pairs.
+\end{proof}
+
+This proof also settles the unsplit problem for a specified pair.
+Its two possible first moves already require \(U\) or \(V\) to be
+integral, respectively. If either is integral, the corresponding word
+finishes the job. The next example shows that two branches can be
+necessary, even when both endpoint states are small.
+
+\subsection{Exact congruences for the three chosen poles}
+
+Give labels \(0,1,2\) odds \(2,3,10\), respectively. The poles are
+\(2/3,3/4,10/11\). Write \(012\) for the initial order and \(210\) for
+the target. Using \(c,b,w\) now as integer state parameters, put
+\begin{align}
+  s(c,b,w)&=(w+5c+4b,\ w+5b,\ w),\label{eq:source}\\
+  t(c,b,w)&=(w+c+2b,\ w+b,\ w).\label{eq:target}
+\end{align}
+
+\begin{theorem}[Integral reversal]\label{thm:hex}
+An integer state \(s\) at \(012\) can be carried to an integer state
+\(t\) at \(210\) by a finite sequence of integral adjacent exchanges
+if and only if \(s,t\) have the forms~\eqref{eq:source}--\eqref{eq:target}
+with the same integer parameters and
+\begin{equation}\label{eq:guards}
+                     3\mid(c+b)\qquad\text{or}\qquad 2\mid b .
+\end{equation}
+For every pair of the displayed forms, regardless of~\eqref{eq:guards},
+one can transport \(3s\) and \(-2s\) along fixed three-step routes
+to \(3t\) and \(-2t\), respectively.
+\end{theorem}
+\begin{proof}
+For odds \((a_0,a_1,a_2)\) the suffix rows give physical coordinates
+\[
+  \bigl(X+(a_1+a_2)Y+a_1a_2 Z,\ X+a_2Y,\ X\bigr).
+\]
+At the two endpoints these are \((X+13Y+30Z,X+10Y,X)\) and
+\((X+5Y+6Z,X+2Y,X)\). If the target is \((r,h,w)\), set
+\(b=h-w,\ c=r-2h+w\). Then \(X=w,\ Y=b/2,\ Z=(2c-b)/12\),
+which gives~\eqref{eq:source} and~\eqref{eq:target}. The same
+substitution proves the converse. Thus the parametrization captures
+all integral pairs with a common rational state.
+
+There are only two first exchanges. In the first position the new
+register is \(w+5b+\frac23(5c-b)\), integral exactly when
+\(3\mid(c+b)\). In the second position the new register is
+\(w+3b/2\), integral exactly when \(2\mid b\). Every path to the
+distinct target must make one of these moves, even if it later revisits
+an order.
+
+For sufficiency, write the physical states with \((w,w,w)\) subtracted.
+When \(c+b=3k\) the upper route has intermediate states
+\[
+  102:\ (b+10k,5b,0),\qquad 120:\ (b+10k,b,0).
+\]
+When \(b=2k\) the lower route has intermediate states
+\[
+  021:\ (5c+4b,3k,0),\qquad 201:\ (c+2b,3k,0).
+\]
+Substitution in~\eqref{eq:swap} verifies the two words, including
+their last move to \(210\). Finally multiplication by \(3\) forces
+the upper congruence, and multiplication by \(-2\) forces the lower
+one. Both endpoints depend linearly on the parameters. Adding the two
+transported states gives \(3t-2t=t\).
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+  station/.style={align=center,inner sep=3pt,font=\small},
+  upper/.style={->,sea,line width=.9pt,shorten <=1pt,shorten >=1pt},
+  lower/.style={->,rust,line width=.9pt,shorten <=1pt,shorten >=1pt}]
+\node[station] (s) at (0,0) {\textbf{012}\\[2pt]\((9,5,0)\)};
+\node[station] (u) at (3.4,1.08) {\textbf{102}\\[2pt]\((\textcolor{sea}{23/3},5,0)\)};
+\node[station] (v) at (7.55,1.08) {\textbf{120}\\[2pt]\((\textcolor{sea}{23/3},1,0)\)};
+\node[station] (l) at (3.4,-1.08) {\textbf{021}\\[2pt]\((9,\textcolor{rust}{3/2},0)\)};
+\node[station] (m) at (7.55,-1.08) {\textbf{201}\\[2pt]\((3,\textcolor{rust}{3/2},0)\)};
+\node[station] (t) at (10.95,0) {\textbf{210}\\[2pt]\((3,1,0)\)};
+\draw[upper] (s) -- (u); \draw[upper] (u) -- (v); \draw[upper] (v) -- (t);
+\draw[lower] (s) -- (l); \draw[lower] (l) -- (m); \draw[lower] (m) -- (t);
+\node[font=\small,align=center,text=ink] at (5.46,0)
+ {upper weight \(3\)\\lower weight \(2\)};
+\end{tikzpicture}
+\caption{Rational states for \(c=b=1,\ w=0\). The arrows show the two
+shortest words. An integer execution fails at its first step in either
+direction. Multiplying the upper states by \(3\) and the lower states
+by \(-2\) makes both executions integral.}
+\label{fig:hex}
+\end{figure}
+
+Figure~\ref{fig:hex} gives a state for which both congruences fail.
+At \(p=3\) take the lower route. At every other prime take the upper
+one. For any integer \(k\), the state \(k(9,5,0)\) can reach
+\(k(3,1,0)\) exactly when \(2\mid k\) or \(3\mid k\).
+The endpoint pair in the figure therefore requires two active branches
+for a scalar split. The same lower bound applies to any split required
+to work on the whole endpoint group. Theorem~\ref{thm:hex} attains it.
+
+\section{When recombination changes the answer}\label{sec:parity}
+
+Scalar splits require every part to be a multiple of the same state.
+A \emph{flat split} may instead decompose \(w\) into any nonempty finite
+sum of common states, each carried along a whole source-to-target path.
+If at least one path exists, its domain is \(\sum_q L_q\). A \emph{nested split} permits recombination
+at intermediate vertices. Formally, a derivation can stay at a vertex on
+its grid, traverse an edge on both incident grids, compose serially on
+the same common state, or add two derivations with the same endpoints.
+These rules preserve membership in both endpoint grids by induction.
+
+Take common states \((a,b)\) and the swap \(A(a,b)=(b,a)\).
+There are four edges \(s\to l\to m\) and \(s\to r\to m\), and an
+optional final edge \(m\to t\). Use these charts.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Vertex & Physical state & Guard on an integral common state\\
+\midrule
+\(s\) & \((a,b)\) & always\\
+\(l\) & \((a/2,b)\) & \(a\) even\\
+\(r\) & \((a,b/2)\) & \(b\) even\\
+\(m\) & \((b,a)\) & always\\
+\(t\) & \((a,(b-a)/2)\) & \(a\equiv b\pmod 2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+These charts can describe equivalent initialized linear systems. For
+example, give the common state the tick \(w^+=Aw+u\) and output
+\(y=w+u\), with two-component input \(u\). In chart \(P\) the physical
+update is \(z^+=PAP^{-1}z+Pu\) and the output is \(P^{-1}z+u\).
+Substitution verifies equivalence, and the output determines the state
+at each fixed input. The graph supplies the available rewrites.
+
+\begin{theorem}[Separation by parity]\label{thm:diamond}
+From \(s\) to \(m\), a scalar split of total one exists for a given
+state exactly when a single path exists, namely when at least one
+coordinate is even. A fixed integer-linear flat split works for every
+state. From \(s\) to \(t\), the flat and nested domains are respectively
+\[
+        2\Z^2\qquad\text{and}\qquad
+        K=\{(a,b)\in\Z^2:a\equiv b\pmod 2\}.
+\]
+\end{theorem}
+\begin{proof}
+If both coordinates are odd, a scalar multiple can pass either branch
+only when the multiplier is even. A sum of even multipliers cannot
+equal one. In the other cases use the admissible path with multiplier
+one. For a flat split to \(m\) put \((0,b)\) on the left and \((a,0)\)
+on the right. Their physical states at \(m\) are \((b,0)\) and \((0,a)\).
+Their sum is the required \((b,a)\).
+
+If every part must reach \(t\) separately, each part has at least one
+even coordinate and equal parities. Both coordinates are therefore even.
+This persists under any finite sum. Conversely a pair of even coordinates
+passes either complete path. For a nested split recombine at \(m\) and
+apply the last edge once. It succeeds on every state in \(K\), with
+physical result \((a,(b-a)/2)\). The endpoint guard excludes every other
+state.
+\end{proof}
+
+In subgroup notation, set \(L=2\Z\times\Z,\ R=\Z\times2\Z\).
+The state \((1,1)\) witnesses the strict inclusion
+\[
+ (L\cap K)+(R\cap K)=2\Z^2
+       \ \subsetneq\ (L+R)\cap K=K .
+\]
+This is the failure of distributivity behind the difference between
+merging before a transfer and merging the results of separate paths in
+data-flow analysis \cite[\S4]{KamUllman1977}. Lattice-valued path theory
+also distinguishes a join of path values from a value attained on one
+path \cite[Examples~2--3]{GhristGouldLopez2024}. Here the two domains
+have explicit operational witnesses.
+
+A split compatible with an advancing clock would require extra
+identities. Even with zero input, suppose maps \(f,g\) always satisfy
+\(f(w)\in L,\ g(w)\in R,\ f(w)+g(w)=w\) and \(f(Aw)=Af(w)\).
+At \(w=(1,1)\) the value \(f(w)\) would be swap-fixed and its first
+coordinate even. Its second coordinate would then be even, as would
+the second coordinate of \(g(w)\). This contradicts their sum.
+The obstruction holds even for nonlinear maps.
+
+\subsection{Which local choices can be combined?}
+
+The tensor and cascade examples separate two questions. The first asks
+which sets of tests admit a single witness. For the tensor table, the
+eight maximal restrictions determine this answer completely. The
+corresponding scalar chart graph has the same feasible sets, including
+the failure on the full set. The second question asks which operations
+on witnesses are permitted. On that same graph two integer multiples
+suffice for transport, whereas the full tensor
+table admits no score lists at all. The transfer preserves which tests
+can be imposed together, without transporting an addition law.
+
+For actual cascades the distinction leads to a quantitative problem.
+Given the odds and two orders, how many routes are necessary for a
+uniform scalar split? Theorem~\ref{thm:scalar} reduces the question to
+choosing the smallest subfamily of route weights with gcd one.
+Theorem~\ref{thm:three} gives the sharp worst-case answer of two for
+three-section reversal. The unbounded facet-cover examples use freely
+chosen charts. Determining how the worst-case answer grows for longer
+cascades requires accounting for the special suffix rows of the physical
+charts.
+
+\clearpage
+\section{Proof scope and reproducibility}\label{sec:verification}
+
+The definitions and arguments above are sufficient to check the results
+without running software. The companion development uses Lean~4.34.0
+and its bundled \code{Init} library. It has no external package
+dependencies. Table~\ref{tab:proofs} identifies the main statements.
+All names are relative to the namespace \code{Obstructions}. Lean indices
+for the tensor start at zero. The cascade uses the three distinct odds
+as labels.
+
+\begin{table}[!ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}p{.415\linewidth}p{.54\linewidth}@{}}
+\toprule
+Claim & Principal Lean declarations\\
+\midrule
+Lemma~\ref{lem:cancel} and the closed graph test~\eqref{eq:ce}
+ & \texttt{Tensor.cancellation}\newline
+   \texttt{Equations.certificate\_iff}\\
+Theorem~\ref{thm:tensor}, arbitrary restrictions
+ & \texttt{Tensor.table\_strict}\newline
+   \texttt{Tensor.witness\_iff}\\
+Theorem~\ref{thm:transfer}, necessity and tensor case
+ & \texttt{Link.realize}, \texttt{Link.necessary}\newline
+   \texttt{Link.tensor\_transfer}, \texttt{Link.eight\_routes}\\
+Corollary~\ref{cor:eight}, shared vertices & \texttt{Link.eight\_vertices}\\
+Denominators and Theorem~\ref{thm:scalar}
+ & \texttt{Weights.route\_iff}, \texttt{Routes.totals}\newline
+   \texttt{Routes.local\_to\_split}\\
+Facet cover in Corollary~\ref{cor:cover}
+ & \texttt{Transfer.split\_iff\_cover}\\
+Lemmas~\ref{lem:swap} and~\ref{lem:sort}
+ & \texttt{Cascade.commutes\_iff}\newline
+   \texttt{Sorting.connected}\\
+Theorem~\ref{thm:three}, rational odds
+ & \texttt{Reversal.Chart.upper\_iff}\newline
+   \texttt{Reversal.Chart.lower\_iff}, \texttt{Reversal.two\_routes}\\
+Theorem~\ref{thm:hex} and Figure~\ref{fig:hex}
+ & \texttt{Cascade.all\_paths\_iff}\newline
+   \texttt{Cascade.endpoint\_split}\newline
+   \texttt{Cascade.scalar\_reach\_iff}\newline\texttt{Cascade.obstruction}\\
+Theorem~\ref{thm:diamond} and the clock condition
+ & \texttt{Parity.scalar\_split\_iff}, \texttt{Parity.flat\_join}\newline
+   \texttt{Parity.coordinate\_split}\newline
+   \texttt{Parity.flat\_sink\_iff}, \texttt{Parity.nested\_sink\_iff}\newline
+   \texttt{Parity.execution\_iff}, \texttt{Parity.no\_swap\_split}\\
+\bottomrule
+\end{tabular}
+\caption{Entry points for replay. The formal statements specify their own
+hypotheses and quantifiers.}
+\label{tab:proofs}
+\end{table}
+
+The formal tensor model starts with integer scores. The logarithm and
+rational approximation arguments are written proofs. The transfer proof
+takes a finite label list and distinct primes as inputs. It formalizes
+the supports by nondivisibility. The scalar proof takes lists of physical
+fractions, grouped by vertex and route. Interpreting these lists as the
+images of generators is the linearity argument in
+Section~\ref{sec:scalar}. The sorting theorem assumes closure under
+descent swaps. The suffix-polynomial construction for arbitrary \(n\),
+the valuation argument establishing closure and its application to
+arbitrary cascades are written proofs. For Theorem~\ref{thm:three}, Lean takes the coprime
+numerator and denominator of the odds ratio and constructs multipliers
+before quantifying over states. For Theorem~\ref{thm:hex} it checks
+rational charts, integer transitions and paths of arbitrary length. The parity model checks the integral chart guards and
+the specified execution rules.
+
+\clearpage
+\subsection{Replaying the proofs}
+The following verification revision contains all proof sources.
+\begin{center}
+\href{https://github.com/kummahiih/tensor-cascade-obstructions/tree/247ca5ffb8c1a1932b974f2922ad32ddbebe7b9b}{\texttt{github.com/kummahiih/tensor-cascade-obstructions}}\\
+{\small\texttt{247ca5ffb8c1a1932b974f2922ad32ddbebe7b9b}}
+\end{center}
+From the project root run \code{lake build} and
+\code{lake env leanchecker -v Obstructions}. The command
+\code{bash check.sh} also checks the axiom reports for all 110 public
+theorems. Only the standard principles \code{propext},
+\code{Classical.choice} and \code{Quot.sound} occur in these reports.
+The proofs introduce no axioms or admitted statements.
+
+\paragraph{Assistance.}
+OpenAI's ChatGPT and Codex assisted with the mathematical arguments,
+literature search, manuscript and Lean development.
+
+\begingroup
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

@@ -1,0 +1,24 @@
+name: Lean kernel replay
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=4.34.0
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v$version"
+          archive="lean-$version-linux.tar.zst"
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/$archive" -o "$archive"
+          echo "caaa98356098c85dc0fcbbd28e1ec66f39eb6551829972b752ff20e1286b646b  $archive" | sha256sum --check
+          tar --zstd -xf "$archive"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Build, replay, and audit dependencies
+        run: bash check.sh
