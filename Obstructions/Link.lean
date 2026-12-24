@@ -122,4 +122,51 @@ theorem eight_routes (q : Level → Nat) (prime : ∀ i, Prime (q i))
     | inl i => exact .inl ⟨i,hi⟩
     | inr j => exact .inr ⟨j,hi⟩
 
+/-- If every proper test set can pass, but the full set cannot, every label
+requires a different vertex. The visited vertices can be restricted to the
+intermediate ones when both endpoints accept all labels. -/
+theorem distinct_vertices {V ι : Type} (visits : ι → V → Prop) (ok : V → α → Prop)
+    (miss : ∀ i, ∃ q, ∀ v, visits q v → ∀ j, j ≠ i → ok v j)
+    (fail : ¬∃ q, ∀ v, visits q v → ∀ j, ok v j) :
+    ∃ f : α → V, (∀ i j, f i = f j → i = j) ∧ ∀ i j, ok (f i) j ↔ j ≠ i := by
+  classical
+  have one (i : α) : ∃ v, ∀ j, ok v j ↔ j ≠ i := by
+    obtain ⟨q,h⟩ := miss i
+    have bad : ¬∀ v, visits q v → ok v i := by
+      intro hi
+      apply fail
+      refine ⟨q,fun v hv j => ?_⟩
+      by_cases e : j = i
+      · exact e.symm ▸ hi v hv
+      · exact h v hv j e
+    obtain ⟨v,hv⟩ := Classical.not_forall.mp bad
+    have hm : visits q v := Classical.byContradiction fun c =>
+      hv (fun m => False.elim (c m))
+    exact ⟨v,fun j => ⟨fun hj e => hv (fun _ => e ▸ hj),h v hm j⟩⟩
+  let f := fun i => Classical.choose (one i)
+  have spec (i j) : ok (f i) j ↔ j ≠ i := Classical.choose_spec (one i) j
+  refine ⟨f,?_,spec⟩
+  intro i j e
+  apply Classical.byContradiction
+  intro hi
+  have h := (spec j i).mpr hi
+  rw [← e] at h
+  exact (spec i i).mp h rfl
+
+theorem eight_vertices {V ι : Type} (visits : ι → V → Prop) (ok : V → Level → Prop)
+    (model : ∀ S, FitsOn Tensor.table S ↔
+      ∃ q, ∀ v, visits q v → ∀ j, S j → ok v j) :
+    ∃ f : Level → V, (∀ i j, f i = f j → i = j) ∧ ∀ i j, ok (f i) j ↔ j ≠ i := by
+  apply distinct_vertices visits ok
+  · intro i
+    apply (model (· ≠ i)).mp
+    unfold FitsOn
+    rw [Tensor.realizable_iff]
+    cases i with
+    | inl i => exact .inl ⟨i,fun h => h rfl⟩
+    | inr j => exact .inr ⟨j,fun h => h rfl⟩
+  · rintro ⟨q,hq⟩
+    apply Tensor.not_realizable
+    exact (model (fun _ => True)).mpr ⟨q,fun v hv j _ => hq v hv j⟩
+
 end Obstructions.Link
