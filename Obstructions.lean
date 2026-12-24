@@ -4,3 +4,4 @@ import Obstructions.Routes
 import Obstructions.Sorting
 import Obstructions.Cascade
 import Obstructions.Parity
+import Obstructions.Reversal
