@@ -1,0 +1,6 @@
+name = "obstructions"
+version = "1.0.0"
+defaultTargets = ["Obstructions"]
+
+[[lean_lib]]
+name = "Obstructions"
