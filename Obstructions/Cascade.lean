@@ -316,4 +316,18 @@ theorem obstruction :
     cases path with
     | step move _ => exact isolated ⟨_, _, move⟩
 
+/-- For odds 2, 3, 10 every integral target determines an integral source. -/
+theorem target_to_source (x : Triple) (r h w : Int) :
+    Endpoint x (r,h,w) ↔ x = (5*r - 6*h + 2*w, 5*h - 4*w, w) := by
+  rw [endpoint_iff]
+  obtain ⟨i,j,k⟩ := x
+  constructor
+  · rintro ⟨a,b,c,hx,ht⟩
+    simp [source,target] at *
+    omega
+  · intro hx
+    refine ⟨r - 2*h + w, h-w, w, ?_⟩
+    simp [source,target] at *
+    omega
+
 end Obstructions.Cascade

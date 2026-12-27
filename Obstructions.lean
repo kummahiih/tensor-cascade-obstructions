@@ -5,3 +5,8 @@ import Obstructions.Sorting
 import Obstructions.Cascade
 import Obstructions.Parity
 import Obstructions.Reversal
+import Obstructions.Descent
+import Obstructions.Endpoint
+import Obstructions.Basis
+import Obstructions.TwoFaces
+import Obstructions.Rounding
