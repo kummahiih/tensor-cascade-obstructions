@@ -1,0 +1,75 @@
+paper/tensor-cascade-obstructions.tex 51870 bytes SHA-256 42c7b1511f9514ea01e9e17eb1cd7f185614189a6fa64364b9150ca6dc2eef5f
+paper/references.bib 5910 bytes SHA-256 6c3ca09567bb7a264ba1c78cff27c5db35426c3f4fa4df027c3cdeeef56146e4
+paper/claims.json 53676 bytes SHA-256 cec645cbe365dafe48b737d1c0dadf47cbf28c290866a7699231adf239b440dd
+verification/declarations.jsonl 145311 bytes SHA-256 d750c30ea3064335e683c2f8ca48c7d9bb8683b5d29e7343113777e3daf5ad37
+paper/tensor-cascade-obstructions-v2.pdf 325060 bytes SHA-256 b305ba4dbd1f35aae9dc7a93476001d06a5ef0326f99df40a5060c96b67e266b
+31 labels, 54 cross-references, 15 bibliography entries, 17 citation keys in use
+334 public theorems in 36 modules with public theorems
+64 mappings, 23 retained keys, 64 distinct targets, 92 acyclic dependency links
+Claim key, UTF-8 byte interval [start,end), fully qualified declaration
+floor-error [9312,9639) Obstructions.Lengths.floor_error
+facet-necessity [17283,17366) Obstructions.ScalarSupport.facet_necessary
+chart-execution [19822,20347) Obstructions.ScalarChart.execution_iff
+forced-exchange [26322,26662) Obstructions.Cascade.commutes_iff
+suffix-product [28007,28310) Obstructions.Filter.suffix_product
+descent-paths [29738,29946) Obstructions.Sorting.connected
+valuation-order [29520,29691) Obstructions.Filter.valuation_sort
+finite-factors [31555,31832) Obstructions.Filter.finite_plan
+parity-scalar [41105,41258) Obstructions.Parity.scalar_split_iff
+coordinate-split [41709,41885) Obstructions.Parity.coordinate_split
+flat-domain [41316,41468) Obstructions.Parity.flat_sink_iff
+swap-clock [42914,43353) Obstructions.Parity.no_swap_split
+tie-rounding [9728,9992) Obstructions.Rounding.integer_fit
+category-equations [11458,11724) Obstructions.Equations.closed_certificate
+cycle [12781,13041) Obstructions.Tensor.cycle_obstructs
+restriction-supports [16983,17282) Obstructions.ScalarSupport.realize
+physical-plan [22228,22618) Obstructions.ScalarChart.physical_plan
+future-output [27424,27719) Obstructions.Filter.Execution.future
+inverse-endpoint [36070,36545) Obstructions.Cascade.target_to_source
+nested-domain [42133,42322) Obstructions.Parity.nested_sink_iff
+parity-execution [42133,42275) Obstructions.Parity.execution_iff
+integral-reversal [35298,35659) Obstructions.Cascade.all_paths_iff
+parity-separation [42336,42517) Obstructions.Parity.strict_separation
+matrix-rows [20922,21168) Obstructions.ScalarChart.normalize
+cycle-erasure [20348,20777) Obstructions.ScalarWalk.finite_reduction
+descent-closure [30256,30516) Obstructions.Filter.Down.good
+physical-joint [43779,44171) Obstructions.Physical.joint_iff
+endpoint-split [35660,35835) Obstructions.Cascade.endpoint_split
+sharp-multiples [39014,39123) Obstructions.Cascade.scalar_reach_iff
+generators [21169,21462) Obstructions.ScalarChart.finite_generators
+real-scores [8976,9083) Obstructions.Lengths.restriction_iff
+suffix-chart [28457,29378) Obstructions.Filter.suffix_chart
+two-active [39124,39336) Obstructions.Physical.minimum_two
+route-weight [21464,21808) Obstructions.ScalarChart.uniform_weight
+cancellation [10629,10713) Obstructions.Lengths.cancellation_real
+compatible [3805,3927) Obstructions.Filter.compatible_iff
+word-clearing [30863,31553) Obstructions.Filter.uniform_prime
+tensor-deletion [12435,12752) Obstructions.Tensor.witness_iff
+uniform-reversal [32423,33005) Obstructions.Physical.uniform_pairs
+prime-word [30863,31011) Obstructions.Filter.prime_transport
+scalar-totals [22678,22761) Obstructions.ScalarChart.totals
+tensor-products [12379,12752) Obstructions.Lengths.deletion
+levels [14169,14385) Obstructions.Patterns.all_levels
+taboo-tests [15210,15569) Obstructions.Patterns.printed_tests
+eight-routes [18568,18846) Obstructions.ScalarSupport.eight_upper
+vertex-bound [18903,19120) Obstructions.ScalarSupport.eight_lower
+word-weights [34507,34754) Obstructions.Physical.word_weights
+obstruction-supports [38872,39013) Obstructions.Physical.obstruction_supports
+catalogue-minimum [46538,47004) Obstructions.Filter.physical_minimum
+signed-transport [31833,32117) Obstructions.Filter.signed_transport
+scalar-local [22678,23086) Obstructions.ScalarChart.scalar_criterion
+active-budget [24025,24308) Obstructions.ScalarSupport.matrix_budget
+comparison-count [14386,14582) Obstructions.Lengths.distinct_comparisons
+physical-supports [44466,44950) Obstructions.Physical.classification
+sharp-weights [45397,45942) Obstructions.Physical.sharp_weights
+facet-cover [24699,24872) Obstructions.ScalarSupport.selection
+active-minimum [24309,24439) Obstructions.ScalarSupport.matrix_minimum
+physical-converse [44304,44433) Obstructions.Physical.realize
+overlapping-cover [45956,46219) Obstructions.Physical.overlapping_example
+endpoint-local [24440,24634) Obstructions.ScalarChart.endpoint_split
+no-tensor [46221,46406) Obstructions.Physical.no_tensor
+physical-classification [43779,44303) Obstructions.Physical.two_faces_iff
+facet-minimum [24699,24991) Obstructions.ScalarSupport.minimum_active
+unbounded-branches [25512,25679) Obstructions.ScalarSupport.arbitrary_minimum
+Checked release names and text, PDF metadata and extracted text (15 pages)
+Local package checks passed. Visual inspection and journal checks are separate.

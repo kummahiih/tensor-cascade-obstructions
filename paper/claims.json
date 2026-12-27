@@ -1,0 +1,870 @@
+[
+  {
+    "key": "floor-error",
+    "statement": "The rounded difference of two cell sums differs from the scaled real gap by strictly less than two at every natural sample.",
+    "quote": "At sample\n\\(m=0,1,\\ldots\\) replace the rescaled scores by\n\\(\\lfloor m r_i\\rfloor,\\lfloor m c_j\\rfloor\\). For two cells \\(x,y\\)\nwrite \\(g_m(x,y)\\) for their rounded sum at \\(y\\) minus that at \\(x\\).\nIf their rescaled gap is \\(\\delta\\), then\n\\[\n             |g_m(x,y)-m\\delta|<2.\n\\]\nIndeed each cell loses an amount in \\([0,2)\\).",
+    "dependencies": [],
+    "assumptions": [
+      "Real row and column scores, with each coordinate rounded down individually."
+    ],
+    "declaration": "Obstructions.Lengths.floor_error",
+    "invalidated_by": "A sample with absolute error at least two."
+  },
+  {
+    "key": "facet-necessity",
+    "statement": "Each maximal feasible set equals the support of a complete walk in every directed realization by route supports.",
+    "quote": "In every realization by route\nsupports, each facet must occur as an actual support.",
+    "dependencies": [],
+    "assumptions": [
+      "Feasibility is inclusion in the test set of some source-to-target walk."
+    ],
+    "declaration": "Obstructions.ScalarSupport.facet_necessary",
+    "invalidated_by": "A maximal feasible set that is never an entire walk support."
+  },
+  {
+    "key": "chart-execution",
+    "statement": "A walk starting at a chart reading can execute exactly when every visit passes the guard and the output is the target reading of the same column.",
+    "quote": "We now fix a finite directed graph and a rational invertible \\(n\\times n\\)\nmatrix \\(P_v\\) at each vertex \\(v\\). In common coordinates \\(w\\in\\Q^n\\)\nthe physical state is \\(P_vw\\), and traversing \\(u\\to v\\) acts by\n\\(P_vP_u^{-1}\\). Products telescope. For source \\(s\\) and target \\(t\\)\ndefine the additive groups\n\\[\n  G_v=\\{w:P_vw\\in\\Z^n\\},\\qquad E=G_s\\cap G_t,\\qquad\n  L_q=\\bigcap_{v\\in q}G_v .\n\\]\nHere \\(q\\) is a path from \\(s\\) to \\(t\\), endpoints included. A state\nis routable on \\(q\\) precisely when it belongs to \\(L_q\\).",
+    "dependencies": [],
+    "assumptions": [
+      "Mutually inverse rational matrices, a specified directed walk, and a coordinate guard."
+    ],
+    "declaration": "Obstructions.ScalarChart.execution_iff",
+    "invalidated_by": "A passing sequence of readings that fails to execute or an execution with another result."
+  },
+  {
+    "key": "forced-exchange",
+    "statement": "The only rational state map intertwining both ticks and preserving the pair output for all inputs is the stated exchange.",
+    "quote": "A proposed state change \\(f\\) must intertwine \\(F_{ab}\\) and \\(F_{ba}\\)\nfor all initial states and all inputs and preserve the reported output.\n\n\\begin{lemma}[Forced exchange]\\label{lem:swap}\nThe unique such function on rational states is\n\\begin{equation}\\label{eq:swap}\n             M_{ab}(u,v)=\\bigl(v+(a/b)(u-v),\\,v\\bigr).\n\\end{equation}",
+    "dependencies": [],
+    "assumptions": [
+      "The two odds are positive. No linearity assumption on the map."
+    ],
+    "declaration": "Obstructions.Cascade.commutes_iff",
+    "invalidated_by": "A second map satisfying both identities everywhere or a failure of the stated one."
+  },
+  {
+    "key": "suffix-product",
+    "statement": "Evaluating the computed coefficient list at any rational z gives the product of the suffix factors.",
+    "quote": "Label sections by natural numbers and extend the odds by one off the finite label set. For an order \\(\\sigma\\) of \\(n\\) labelled sections, let row \\(i\\) of\n\\(P_\\sigma\\) consist of the coefficients, in ascending degree and padded\nto length \\(n\\), of\n\\[\n           R_i(z)=\\prod_{j>i}(1+a_{\\sigma(j)}z),\n\\]",
+    "dependencies": [],
+    "assumptions": [
+      "A finite suffix of section labels and rational odds."
+    ],
+    "declaration": "Obstructions.Filter.suffix_product",
+    "invalidated_by": "A suffix and evaluation differing from the product."
+  },
+  {
+    "key": "descent-paths",
+    "statement": "Two accepted permutations are connected inside the accepted set by at most n(n−1) adjacent exchanges.",
+    "quote": "Let \\(A\\) be a collection of orders of the same \\(n\\) labels, closed\nunder exchanging adjacent inverted ranks. Any two elements of \\(A\\)\ncan be connected within \\(A\\) by at most \\(n(n-1)\\) adjacent exchanges.",
+    "dependencies": [],
+    "assumptions": [
+      "The acceptance predicate is closed under adjacent rank descents."
+    ],
+    "declaration": "Obstructions.Sorting.connected",
+    "invalidated_by": "Two accepted permutations requiring a longer path under descent closure."
+  },
+  {
+    "key": "valuation-order",
+    "statement": "Every finite order sorts by increasing valuation and then label, using at most n(n−1)/2 descents.",
+    "quote": "Rank labels by increasing \\(v_p(a)\\), breaking ties by a fixed label\norder. Call an order accepted if all states under consideration have\n\\(p\\)-integral coordinates there.",
+    "dependencies": [],
+    "assumptions": [
+      "The prime and rational odds fix the comparison on the original labels."
+    ],
+    "declaration": "Obstructions.Filter.valuation_sort",
+    "invalidated_by": "An order with no such bounded descent sequence."
+  },
+  {
+    "key": "finite-factors",
+    "statement": "A family providing a prime-free factor at every prime contains a finite list supporting an integer combination of total one.",
+    "quote": "Take \\(d=d_2\\), then keep one more word and factor for every prime at\nmost \\(d\\). The factors have gcd one. Each small prime misses its own\nfactor, and each larger prime misses \\(d\\). A B\\'ezout combination\ntherefore gives signed multiples of the selected factors with sum one.",
+    "dependencies": [],
+    "assumptions": [
+      "For each prime at least one available natural factor is not divisible by it."
+    ],
+    "declaration": "Obstructions.Filter.finite_plan",
+    "invalidated_by": "A locally covering family with no finite unit combination."
+  },
+  {
+    "key": "parity-scalar",
+    "statement": "An integral point admits a scalar unit split to the merge exactly when it has a single path.",
+    "quote": "From \\(s\\) to \\(m\\), a scalar split of total one exists for a given\nstate exactly when a single path exists, namely when at least one\ncoordinate is even.",
+    "dependencies": [],
+    "assumptions": [
+      "The two parity guards and signed integer multiples of the same point."
+    ],
+    "declaration": "Obstructions.Parity.scalar_split_iff",
+    "invalidated_by": "A point with only one of the two kinds of transport."
+  },
+  {
+    "key": "coordinate-split",
+    "statement": "The coordinate projections onto the two axes give a fixed integer-linear split through the two branches for every integral point.",
+    "quote": "For a flat split to \\(m\\) put \\((0,b)\\) on the left and \\((a,0)\\)\non the right. Their physical states at \\(m\\) are \\((b,0)\\) and \\((0,a)\\).\nTheir sum is the required \\((b,a)\\).",
+    "dependencies": [],
+    "assumptions": [
+      "The left guard requires even first coordinate and the right guard even second coordinate."
+    ],
+    "declaration": "Obstructions.Parity.coordinate_split",
+    "invalidated_by": "A failed guard, failure of linearity or failure to sum to the source."
+  },
+  {
+    "key": "flat-domain",
+    "statement": "The domain of flat transport to the sink is exactly the pairs with both coordinates even.",
+    "quote": "From \\(s\\) to \\(t\\), the flat and nested domains are respectively\n\\[\n        2\\Z^2\\qquad\\text{and}\\qquad\n        K=\\{(a,b)\\in\\Z^2:a\\equiv b\\pmod 2\\}.\n\\]",
+    "dependencies": [],
+    "assumptions": [
+      "Nonempty finite sums of parts travelling on whole paths in the parity graph."
+    ],
+    "declaration": "Obstructions.Parity.flat_sink_iff",
+    "invalidated_by": "A flat execution with an odd coordinate or an excluded even pair."
+  },
+  {
+    "key": "swap-clock",
+    "statement": "Even nonlinear splitting maps obeying both guards and the sum identity cannot make the first branch commute with the swap everywhere.",
+    "quote": "A split compatible with an advancing clock would require extra\nidentities. Even with zero input, suppose maps \\(f,g\\) always satisfy\n\\(f(w)\\in L,\\ g(w)\\in R,\\ f(w)+g(w)=w\\) and \\(f(Aw)=Af(w)\\).\nAt \\(w=(1,1)\\) the value \\(f(w)\\) would be swap-fixed and its first\ncoordinate even. Its second coordinate would then be even, as would\nthe second coordinate of \\(g(w)\\). This contradicts their sum.\nThe obstruction holds even for nonlinear maps.",
+    "dependencies": [],
+    "assumptions": [
+      "Both component maps are defined on every integral pair."
+    ],
+    "declaration": "Obstructions.Parity.no_swap_split",
+    "invalidated_by": "A guarded split commuting with the swap on every input."
+  },
+  {
+    "key": "tie-rounding",
+    "statement": "Two samples among indices zero through 3^h preserve all comparisons on subtraction.",
+    "quote": "List the \\(h\\) ordered tied pairs. Among the samples \\(0,\\ldots,3^h\\)\ntwo indices \\(u<v\\) have identical vectors of tied gaps. Subtract the\nrow and column scores at \\(u\\) from those at \\(v\\). Every tie now has\ngap zero and every strict comparison has positive gap.",
+    "dependencies": [
+      "floor-error"
+    ],
+    "assumptions": [
+      "The h ordered ties are exhaustive, their integer gaps lie between minus one and one, and strict gaps increase strictly."
+    ],
+    "declaration": "Obstructions.Rounding.integer_fit",
+    "invalidated_by": "An instance satisfying those bounds with no successful pair of samples."
+  },
+  {
+    "key": "category-equations",
+    "statement": "The list is a cancellation certificate precisely when it is balanced and its assembled, closed edges satisfy the two displayed differences.",
+    "quote": "For a proposed list let \\(D\\) be the closure of the sum of its edge\nterms, and \\(D^{\\rm rev}\\) its edge reversal. The two graph tests in\nLemma~\\ref{lem:cancel} are exactly\n\\begin{equation}\\label{eq:ce}\n                 D-K=0,\\qquad D^{\\rm rev}-K\\ne 0.\n\\end{equation}",
+    "dependencies": [],
+    "assumptions": [
+      "Union is on edges and interfaces are forgotten before set subtraction."
+    ],
+    "declaration": "Obstructions.Equations.closed_certificate",
+    "invalidated_by": "A balanced list where the graph tests disagree with forwardness and existence of a strict arrow.",
+    "background": [
+      "BaezErbele2015"
+    ]
+  },
+  {
+    "key": "cycle",
+    "statement": "The four displayed arrows form a balanced obstruction.",
+    "quote": "Denote the cell in row \\(i\\), column \\(j\\) by \\(ij\\). The four arrows\n\\[\n 12\\longrightarrow21,\\qquad 23\\longrightarrow14,\\qquad\n 34\\longrightarrow43,\\qquad 41\\longrightarrow32\n\\]\ncompare ranks \\(2<3,\\ 6<7,\\ 14<15,\\ 10<11\\). Each level occurs once on\neach side.",
+    "dependencies": [],
+    "assumptions": [
+      "Use the displayed ranks and one copy of each arrow."
+    ],
+    "declaration": "Obstructions.Tensor.cycle_obstructs",
+    "invalidated_by": "An unequal marginal multiplicity or a nonforward comparison."
+  },
+  {
+    "key": "restriction-supports",
+    "statement": "Every finite nonempty downward-closed family has a two-edge scalar realization with one intermediate chart per facet and exactly its prescribed support.",
+    "quote": "Every finite restriction family \\(\\F\\) is realized by a directed graph\nof scalar charts with two identity endpoints. More precisely, for every\n\\(S\\subseteq U\\),\n\\[\n S\\in\\F\\quad\\Longleftrightarrow\\quad\n \\text{one route works at all \\(p_i\\) with \\(i\\in S\\)} .\n\\]\nOne two-edge route per facet suffices.",
+    "dependencies": [],
+    "assumptions": [
+      "An exhaustive label list and an injective prime assignment. One walk serves every requested label and every integer."
+    ],
+    "declaration": "Obstructions.ScalarSupport.realize",
+    "invalidated_by": "A feasible label set with no such walk, or an infeasible one with a walk.",
+    "background": [
+      "Wheeler2017"
+    ]
+  },
+  {
+    "key": "physical-plan",
+    "statement": "An attainable total is equivalent to one list of signed coefficients summing to that total with integral executions on every tested input.",
+    "quote": "A \\emph{scalar split} on a nonempty finite list of routes \\(Q\\) chooses\none integer \\(a_q\\) per route. On input \\(w\\) the branch on \\(q\\) carries\n\\(a_qw\\). At the target we add the branches, obtaining\n\\((\\sum_q a_q)P_tw\\). We require each coefficient to work on all of \\(H\\).\nNegative coefficients and zero coefficients are allowed. No clock ticks\noccur between splitting and recombination.",
+    "dependencies": [
+      "chart-execution"
+    ],
+    "assumptions": [
+      "All listed routes are walks between the same endpoints. Zero and negative coefficients are allowed."
+    ],
+    "declaration": "Obstructions.ScalarChart.physical_plan",
+    "invalidated_by": "A plan that passes the coordinate guards but has no corresponding executions."
+  },
+  {
+    "key": "future-output",
+    "statement": "Any finite stopped-clock execution preserves the output sequence for every future rational input stream.",
+    "quote": "At each tick the new pair is again related by the same map. Induction\non the sample index gives equal outputs for every rational future input stream. In a larger cascade the pair receives the same upstream signal and\npasses the same downstream signal. During a rewrite the clock remains\nstopped.",
+    "dependencies": [
+      "forced-exchange"
+    ],
+    "assumptions": [
+      "Positive odds. Each step uses the physical adjacent exchange."
+    ],
+    "declaration": "Obstructions.Filter.Execution.future",
+    "invalidated_by": "A stream and sample index distinguishing the two initialized outputs."
+  },
+  {
+    "key": "inverse-endpoint",
+    "statement": "For every integral target (r,h,w), compatibility is equivalent to the source being (5r−6h+2w,5h−4w,w).",
+    "quote": "If the target is \\((r,h,w)\\), set\n\\(b=h-w,\\ c=r-2h+w\\). Then \\(X=w,\\ Y=b/2,\\ Z=(2c-b)/12\\),\nwhich gives~\\eqref{eq:source} and~\\eqref{eq:target}. The same\nsubstitution proves the converse. Thus the parametrization captures\nall integral pairs with a common rational state. In particular,\n\\[\n  P_{012}P_{210}^{-1}\n  =\\begin{pmatrix}5&-6&2\\\\0&5&-4\\\\0&0&1\\end{pmatrix}.\n\\]\nEvery integral target therefore has an integral source. The obstruction\narises at an intermediate register.",
+    "dependencies": [],
+    "assumptions": [
+      "The numerical three-section reversal and integral triples."
+    ],
+    "declaration": "Obstructions.Cascade.target_to_source",
+    "invalidated_by": "A compatible source differing from this formula or a target unpaired with this source."
+  },
+  {
+    "key": "nested-domain",
+    "statement": "The nested domain at the sink consists exactly of integral points with equal parities.",
+    "quote": "For a nested split recombine at \\(m\\) and\napply the last edge once. It succeeds on every state in \\(K\\), with\nphysical result \\((a,(b-a)/2)\\). The endpoint guard excludes every other\nstate.",
+    "dependencies": [
+      "coordinate-split"
+    ],
+    "assumptions": [
+      "The parity graph allows serial composition and addition at common endpoints."
+    ],
+    "declaration": "Obstructions.Parity.nested_sink_iff",
+    "invalidated_by": "A nested execution outside that domain or a missing equal-parity pair."
+  },
+  {
+    "key": "parity-execution",
+    "statement": "The specified two-branch execution with one final edge succeeds with output z exactly when a,b have equal parity and z=(a,(b−a)/2).",
+    "quote": "For a nested split recombine at \\(m\\) and\napply the last edge once. It succeeds on every state in \\(K\\), with\nphysical result \\((a,(b-a)/2)\\).",
+    "dependencies": [
+      "coordinate-split"
+    ],
+    "assumptions": [
+      "Any integral input (a,b) and proposed physical output z."
+    ],
+    "declaration": "Obstructions.Parity.execution_iff",
+    "invalidated_by": "A successful execution with a different result or a qualifying input and specified result without an execution."
+  },
+  {
+    "key": "integral-reversal",
+    "statement": "An arbitrary integral pair at odds (2,3,10) is reachable precisely for common integer parameters c,b,w with 3 dividing c+b or 2 dividing b.",
+    "quote": "An integer state \\(s\\) at \\(012\\) can be carried to an integer state\n\\(t\\) at \\(210\\) by a finite sequence of integral adjacent exchanges\nif and only if \\(s,t\\) have the forms~\\eqref{eq:source}--\\eqref{eq:target}\nwith the same integer parameters and\n\\begin{equation}\\label{eq:guards}\n                     3\\mid(c+b)\\qquad\\text{or}\\qquad 2\\mid b .\n\\end{equation}",
+    "dependencies": [
+      "forced-exchange"
+    ],
+    "assumptions": [
+      "Reversal of the displayed odds by any finite walk of integral adjacent exchanges."
+    ],
+    "declaration": "Obstructions.Cascade.all_paths_iff",
+    "invalidated_by": "A reachable pair outside the parametrization and disjunction or a qualifying unreachable pair."
+  },
+  {
+    "key": "parity-separation",
+    "statement": "The flat sink domain is strictly contained in the nested one, with witness (1,1).",
+    "quote": "In subgroup notation, set \\(L=2\\Z\\times\\Z,\\ R=\\Z\\times2\\Z\\).\nThe state \\((1,1)\\) witnesses the strict inclusion\n\\[\n (L\\cap K)+(R\\cap K)=2\\Z^2\n       \\ \\subsetneq\\ (L+R)\\cap K=K .\n\\]",
+    "dependencies": [
+      "flat-domain",
+      "nested-domain"
+    ],
+    "assumptions": [
+      "Use the specified five-vertex graph and its guards."
+    ],
+    "declaration": "Obstructions.Parity.strict_separation",
+    "invalidated_by": "A flat execution of (1,1) or a flat point without a nested derivation.",
+    "background": [
+      "KamUllman1977",
+      "GhristGouldLopez2024"
+    ]
+  },
+  {
+    "key": "matrix-rows",
+    "statement": "For any two invertible rational charts there is a positive common-denominator integer-row test for every scaled integral source.",
+    "quote": "To construct such a list, work in source coordinates\n\\(x=P_sw\\). Write \\(P_tP_s^{-1}=M/D\\) with \\(M\\) integral and \\(D>0\\)\nan integer obtained by clearing all entries with one common denominator.\nCompatibility means \\(D\\mid (Mx)_i\\) for each row.",
+    "dependencies": [],
+    "assumptions": [
+      "The source and target matrices come with two-sided inverses. The scalar is any integer."
+    ],
+    "declaration": "Obstructions.ScalarChart.normalize",
+    "invalidated_by": "A scaled source on which the row guard and actual integrality differ."
+  },
+  {
+    "key": "cycle-erasure",
+    "statement": "Existence of a walk passing every visited-vertex test equals existence in the finite simple-path catalogue.",
+    "quote": "Erasing a\ncycle only removes tests because the common state is fixed. Between\ntwo occurrences of the same vertex discard the intervening edges and\none copy of the vertex. The next edge, if present, still starts at that\nvertex. Iteration terminates and preserves both endpoints. A simple path\nhas at most as many vertices as the graph, so a finite list suffices for\nexistence and for sums of domains. Each summand keeps its value.",
+    "dependencies": [],
+    "assumptions": [
+      "An exhaustive finite vertex list, any directed edge relation and a vertex predicate."
+    ],
+    "declaration": "Obstructions.ScalarWalk.finite_reduction",
+    "invalidated_by": "A passing walk for which no passing simple path exists."
+  },
+  {
+    "key": "descent-closure",
+    "statement": "Every adjacent descent preserves local integrality of all register readings for the same common column.",
+    "quote": "For the chosen ranking an inverted adjacent pair satisfies\n\\(v_p(a)\\ge v_p(b)\\), so \\(a/b\\in\\Z_{(p)}\\).\nFormula~\\eqref{eq:swap} preserves \\(p\\)-integrality at that step,\nsimultaneously for all the states. Hence the accepted orders satisfy\nLemma~\\ref{lem:sort}.",
+    "dependencies": [
+      "valuation-order",
+      "forced-exchange",
+      "suffix-product"
+    ],
+    "assumptions": [
+      "A prime, nonzero odds, the valuation and label ranking, and locally integral initial readings."
+    ],
+    "declaration": "Obstructions.Filter.Down.good",
+    "invalidated_by": "A locally integral column whose image under a descent fails a local register test."
+  },
+  {
+    "key": "physical-joint",
+    "statement": "Existence of one guarded physical reversal itinerary for all requested pairs and primes is equivalent to existence of a route through orders satisfying the simultaneous suffix tests.",
+    "quote": "Fix a finite set \\(P\\) of primes. For three labelled sections with\npositive rational odds and reversal \\(012\\to210\\) call\n\\(S\\subseteq P\\) feasible if a single walk keeps all registers\n\\(p\\)-integral for every \\(p\\in S\\). Require this either for one\ncompatible integral endpoint pair or uniformly for every such pair.\nIn the uniform case the walk is chosen before both the prime and the\npair.",
+    "dependencies": [
+      "suffix-product",
+      "forced-exchange"
+    ],
+    "assumptions": [
+      "A family of positive three-section charts with integral endpoints and a set of primes. Repeated orders are permitted."
+    ],
+    "declaration": "Obstructions.Physical.joint_iff",
+    "invalidated_by": "A family for which only one of the physical and order-based route predicates holds."
+  },
+  {
+    "key": "endpoint-split",
+    "statement": "For every compatible integral pair at (2,3,10), the fixed words carry 3 and −2 and the two sums recover both endpoints.",
+    "quote": "For every pair of the displayed forms, regardless of~\\eqref{eq:guards},\none can transport \\(3s\\) and \\(-2s\\) along fixed three-step routes\nto \\(3t\\) and \\(-2t\\), respectively.",
+    "dependencies": [
+      "integral-reversal"
+    ],
+    "assumptions": [
+      "Compatibility at the displayed numerical odds. No unscaled guard is required."
+    ],
+    "declaration": "Obstructions.Cascade.endpoint_split",
+    "invalidated_by": "Any compatible pair on which a scaled route or the sum fails."
+  },
+  {
+    "key": "sharp-multiples",
+    "statement": "The multiple k of (9,5,0) reaches k times (3,1,0) exactly for multiples of two or three.",
+    "quote": "For any integer \\(k\\), the state \\(k(9,5,0)\\) can reach\n\\(k(3,1,0)\\) exactly when \\(2\\mid k\\) or \\(3\\mid k\\).",
+    "dependencies": [
+      "integral-reversal"
+    ],
+    "assumptions": [
+      "Any integer k, with arbitrary finite walks at odds (2,3,10)."
+    ],
+    "declaration": "Obstructions.Cascade.scalar_reach_iff",
+    "invalidated_by": "An integer multiplier violating the equivalence."
+  },
+  {
+    "key": "generators",
+    "statement": "Every pair of invertible rational charts has a finite list of compatible generators for all compatible common states.",
+    "quote": "Take \\(D e_i\\) for every coordinate and every compatible vector in\n\\(\\{0,\\ldots,D-1\\}^n\\). Indeed, writing \\(x=Dz+r\\) componentwise\nshows that \\(x\\) is compatible exactly when \\(r\\) is. Thus these\nvectors generate the entire source subgroup. Apply \\(P_s^{-1}\\)\nto return to common coordinates.",
+    "dependencies": [
+      "matrix-rows"
+    ],
+    "assumptions": [
+      "Integer linear combinations in a finite rational dimension, including dimension zero."
+    ],
+    "declaration": "Obstructions.ScalarChart.finite_generators",
+    "invalidated_by": "A compatible state outside the integer span of the constructed generators."
+  },
+  {
+    "key": "real-scores",
+    "statement": "On any finite rectangle, positive real squared lengths realizing the marked product order exist exactly when nonnegative integer additive scores do.",
+    "quote": "On any finite restriction the product order is realizable if and only\nif it has nonnegative integer scores.",
+    "dependencies": [
+      "floor-error",
+      "tie-rounding"
+    ],
+    "assumptions": [
+      "The retained row and column sets are finite, possibly empty. Ranks encode the weak order including ties."
+    ],
+    "declaration": "Obstructions.Lengths.restriction_iff",
+    "invalidated_by": "A finite restriction satisfying exactly one side of the equivalence.",
+    "background": [
+      "MallowsVanderbei2015"
+    ]
+  },
+  {
+    "key": "suffix-chart",
+    "statement": "Suffix pairing equals the recursive row, register decoding inverts readings, and any adjacent change of chart is the physical exchange.",
+    "quote": "For a common coordinate column \\(w\\) the physical registers are\n\\(P_\\sigma w\\). Exchanging adjacent odds \\(a,b\\) replaces the pair of\nrows \\(((1+bz)R,R)\\) by \\(((1+az)R,R)\\), with \\(R\\) the common suffix.\nThe first new row is the second old row plus \\(a/b\\) times the difference.\nAll other rows are unchanged. This is exactly~\\eqref{eq:swap}. It proves\npath independence for every finite word of swaps.\n\nOne can also compute the rows directly on a column. Write \\(R(S,w)\\)\nfor the pairing of the suffix polynomial of a list \\(S\\) with \\(w\\),\nindexed from degree zero. If \\((\\tau w)_j=w_{j+1}\\), then\n\\[\n R([],w)=w_0,\\qquad\n R(i::S,w)=R(S,w)+a_i R(S,\\tau w).\n\\]\nOnly the first \\(n\\) coordinates enter the \\(n\\) register readings.\nStarting with the last register, each successive equation determines\none more coordinate by division by the product of the suffix odds.\nThis is the triangular decoder used in the formal proof.",
+    "dependencies": [
+      "suffix-product",
+      "forced-exchange"
+    ],
+    "assumptions": [
+      "Nonzero odds, a finite order and a rational register list of matching length."
+    ],
+    "declaration": "Obstructions.Filter.suffix_chart",
+    "invalidated_by": "A failed decoding or disagreement of a transported pair with the forced swap."
+  },
+  {
+    "key": "two-active",
+    "statement": "Exactly two active branches are necessary and sufficient on the displayed pair and uniformly at those odds.",
+    "quote": "The endpoint pair in the figure therefore requires two active branches\nfor a scalar split. The same lower bound applies to any split required\nto work on the whole endpoint group. Theorem~\\ref{thm:hex} attains it.",
+    "dependencies": [
+      "sharp-multiples",
+      "endpoint-split"
+    ],
+    "assumptions": [
+      "Finite plans of total one, including repeated words and zero terms, in either testing scope."
+    ],
+    "declaration": "Obstructions.Physical.minimum_two",
+    "invalidated_by": "A unit plan with one active term or failure of the explicit two-term plan."
+  },
+  {
+    "key": "route-weight",
+    "statement": "A coefficient works on every tested state along a route exactly when it is divisible by the lcm of reduced coordinate denominators on the generators.",
+    "quote": "For every route \\(q\\), let \\(d_q\\) be the least common multiple of the\nreduced positive denominators of every coordinate of \\(P_vh_j\\), for all\n\\(v\\in q\\) and all \\(j\\). Set the empty lcm to one. For each integer \\(a\\),\n\\begin{equation}\\label{eq:weight}\n a h_j\\in L_q\\text{ for every }j\n \\quad\\Longleftrightarrow\\quad d_q\\mid a .\n\\end{equation}",
+    "dependencies": [
+      "generators"
+    ],
+    "assumptions": [
+      "The list generates the tested family in the sense of integer closure. A finite test list generates itself."
+    ],
+    "declaration": "Obstructions.ScalarChart.uniform_weight",
+    "invalidated_by": "An admissible nonmultiple of the weight or a multiple failing a guard."
+  },
+  {
+    "key": "cancellation",
+    "statement": "A balanced list of weakly forward arrows containing one strict arrow rules out a positive product realization.",
+    "quote": "A balanced list of forward arrows containing a strict arrow rules out\na realization.",
+    "dependencies": [
+      "real-scores"
+    ],
+    "assumptions": [
+      "Both axes are finite. Balance counts row and column occurrences with multiplicity."
+    ],
+    "declaration": "Obstructions.Lengths.cancellation_real",
+    "invalidated_by": "A realizing pair of length lists in the presence of the specified certificate.",
+    "background": [
+      "Scott1964",
+      "Slinko2009"
+    ]
+  },
+  {
+    "key": "compatible",
+    "statement": "Two register lists are compatible exactly when both are integral, the source length matches, and transport of that source gives the target.",
+    "quote": "The endpoints are \\emph{compatible} when both are integral readings of a\nsingle rational state in their respective orders.",
+    "dependencies": [
+      "suffix-chart"
+    ],
+    "assumptions": [
+      "Nonzero odds and two permutations of the same labels."
+    ],
+    "declaration": "Obstructions.Filter.compatible_iff",
+    "invalidated_by": "Integral lists passing just one of these equivalent tests."
+  },
+  {
+    "key": "word-clearing",
+    "statement": "One word of at most n(n−1) exchanges is locally valid on all columns locally integral at both ends. One prime-free factor clears every visit on every integral endpoint pair.",
+    "quote": "For every prime there is a word of at most \\(n(n-1)\\) exchanges\nthat is locally integral on all compatible pairs, chosen before the\nregister values. We now construct a finite signed plan whose branches\nobey the same bound. On a descending swap the denominator of \\(a/b\\)\nclears the image of the whole integer grid and is prime to \\(p\\).\nMultiply these denominators along each of the two forward sorting paths.\nBy induction the product clears all readings on its path, since further\ninteger scaling preserves integrality. The product \\(d_p\\) of the two\npath factors works on the joined word for every compatible pair.\nThe second half retraces exactly the readings calculated from the target.",
+    "dependencies": [
+      "forced-exchange",
+      "suffix-product",
+      "descent-closure",
+      "valuation-order"
+    ],
+    "assumptions": [
+      "A prime, nonzero odds and permuted orders of the same finite list."
+    ],
+    "declaration": "Obstructions.Filter.uniform_prime",
+    "invalidated_by": "A prime for which no bounded word meets both requirements."
+  },
+  {
+    "key": "tensor-deletion",
+    "statement": "Exactly the proper rectangles admit integer witnesses that are nonnegative and strictly increasing on each surviving axis.",
+    "quote": "The following strict rank table is realizable on a selected rectangle\nif and only if a row or a column is missing.\n\\[\n T=\\begin{pmatrix}\n 1&2&5&7\\\\\n 3&4&6&8\\\\\n 9&11&13&14\\\\\n 10&12&15&16\n \\end{pmatrix}.\n\\]\nOn every proper rectangle the surviving scores can be chosen strictly\nincreasing and nonnegative on each factor.",
+    "dependencies": [
+      "cycle",
+      "cancellation"
+    ],
+    "assumptions": [
+      "Any two retained level predicates on this table, including an empty axis."
+    ],
+    "declaration": "Obstructions.Tensor.witness_iff",
+    "invalidated_by": "A proper restriction lacking such scores, or a full-grid witness."
+  },
+  {
+    "key": "uniform-reversal",
+    "statement": "Coprime A,B determine multipliers summing to one before any endpoint choice. The two physical words carry B and A and the signed multiples and recover both register lists.",
+    "quote": "Let the three positive rational odds in order \\(012\\) be \\(a,b,c\\).\nWrite \\(a/b=A/B\\) with \\(A,B\\) positive coprime integers.\nThere are integers \\(r_+,r_-\\) with \\(r_{+}+r_{-}=1\\), \\(B\\mid r_+\\) and \\(A\\mid r_-\\).\nFor every compatible integral endpoint pair at \\(012\\) and \\(210\\),\nthe word through \\(102,120\\) carries the pair multiplied by \\(B\\).\nThe word through \\(021,201\\) carries it multiplied by \\(A\\).\nThe same words carry the multiples \\(r_+\\) and \\(r_-\\), respectively, and their\nendpoint sums recover the original pair. One choice works for all positive\nthird odds \\(c\\).",
+    "dependencies": [
+      "suffix-chart",
+      "compatible",
+      "suffix-product",
+      "forced-exchange"
+    ],
+    "assumptions": [
+      "Three positive rational odds with first-to-second ratio A/B and compatible integral endpoints."
+    ],
+    "declaration": "Obstructions.Physical.uniform_pairs",
+    "invalidated_by": "A compatible pair defeating every such common choice of coefficients."
+  },
+  {
+    "key": "prime-word",
+    "statement": "For each prime one word of at most n(n−1) physical swaps works locally on every compatible endpoint pair.",
+    "quote": "For every prime there is a word of at most \\(n(n-1)\\) exchanges\nthat is locally integral on all compatible pairs, chosen before the\nregister values.",
+    "dependencies": [
+      "word-clearing",
+      "forced-exchange",
+      "suffix-product",
+      "compatible"
+    ],
+    "assumptions": [
+      "Positive odds and permuted finite orders. The word is chosen before the states."
+    ],
+    "declaration": "Obstructions.Filter.prime_transport",
+    "invalidated_by": "A prime for which every bounded word fails on some compatible pair."
+  },
+  {
+    "key": "scalar-totals",
+    "statement": "For every integer b the attainable totals are exactly the multiples of the gcd of the listed weights.",
+    "quote": "The attainable total multipliers are exactly \\(g\\Z\\), where\n\\(g=\\gcd_{q\\in Q}d_q\\).",
+    "dependencies": [
+      "physical-plan",
+      "route-weight"
+    ],
+    "assumptions": [
+      "Fixed finite route catalogue and a generating list for the tested family."
+    ],
+    "declaration": "Obstructions.ScalarChart.totals",
+    "invalidated_by": "A missing multiple of the gcd or an attainable nonmultiple."
+  },
+  {
+    "key": "tensor-products",
+    "statement": "Positive product feasibility for this table on any rectangle equals feasibility with strictly increasing nonnegative additive witnesses.",
+    "quote": "\\begin{theorem}[Deletion obstruction]\\label{thm:tensor}\nThe following strict rank table is realizable on a selected rectangle\nif and only if a row or a column is missing.\n\\[\n T=\\begin{pmatrix}\n 1&2&5&7\\\\\n 3&4&6&8\\\\\n 9&11&13&14\\\\\n 10&12&15&16\n \\end{pmatrix}.\n\\]\nOn every proper rectangle the surviving scores can be chosen strictly\nincreasing and nonnegative on each factor.",
+    "dependencies": [
+      "real-scores",
+      "tensor-deletion"
+    ],
+    "assumptions": [
+      "Any two subsets of the four levels on each side."
+    ],
+    "declaration": "Obstructions.Lengths.deletion",
+    "invalidated_by": "A discrepancy between product feasibility and the witness condition."
+  },
+  {
+    "key": "levels",
+    "statement": "Every balanced obstruction of the table uses all four rows and all four columns among its tails.",
+    "quote": "The certificate has four distinct comparisons. Every obstructing list\nmust use all four rows and all four columns. Otherwise restrict to the\nlevels that occur and apply Lemma~\\ref{lem:cancel} to the inherited scores.",
+    "dependencies": [
+      "tensor-deletion"
+    ],
+    "assumptions": [
+      "Forward comparisons with at least one strict one, with multiplicities allowed."
+    ],
+    "declaration": "Obstructions.Patterns.all_levels",
+    "invalidated_by": "An obstructing list omitting a row or column."
+  },
+  {
+    "key": "taboo-tests",
+    "statement": "The table is nonadditive and avoids all printed T3, T41 and T42 tests, including reversals and transposes.",
+    "quote": "Every occurrence would give a balanced strict certificate inside a proper\nrectangle. The witnesses above exclude all such occurrences. We also\nchecked the printed inequalities directly on every selection, in both\norientations and with each direction of comparison. The table therefore\ndisproves sufficiency of this list under the paper's submatrix convention.",
+    "dependencies": [
+      "tensor-deletion"
+    ],
+    "assumptions": [
+      "Patterns are read on submatrices selected by row and column deletion, as in Remark 6."
+    ],
+    "declaration": "Obstructions.Patterns.printed_tests",
+    "invalidated_by": "A selected occurrence of one of the printed systems of strict inequalities.",
+    "background": [
+      "MallowsVanderbei2015"
+    ]
+  },
+  {
+    "key": "eight-routes",
+    "statement": "The eight charts dividing by the assigned label primes realize exactly the fitting restrictions of the table.",
+    "quote": "Thus eight supports are necessary and sufficient. Assign primes\n\\(2,3,5,7\\) to the rows and \\(11,13,17,19\\) to the columns. Route \\(i\\)\nhas chart \\(x\\mapsto x/p_i\\). It passes precisely the tests other than\n\\(i\\). Any seven designated primes can share a route. All eight cannot.",
+    "dependencies": [
+      "tensor-deletion",
+      "restriction-supports"
+    ],
+    "assumptions": [
+      "One distinct prime per level and identity endpoints."
+    ],
+    "declaration": "Obstructions.ScalarSupport.eight_upper",
+    "invalidated_by": "A restriction on which the constructed graph disagrees with score feasibility."
+  },
+  {
+    "key": "vertex-bound",
+    "statement": "Every directed realization with accepting endpoints needs at least eight different intermediate vertices, even with shared routes.",
+    "quote": "Every chart graph with identity endpoints realizing this table's restriction family by testing\nthe unit state at the eight designated primes needs at least eight\nintermediate vertices, even when routes share vertices.",
+    "dependencies": [
+      "tensor-deletion"
+    ],
+    "assumptions": [
+      "The visited-vertex tests realize the displayed table on all subsets and both endpoints pass all labels."
+    ],
+    "declaration": "Obstructions.ScalarSupport.eight_lower",
+    "invalidated_by": "A realization with fewer than eight vertices other than the endpoints."
+  },
+  {
+    "key": "word-weights",
+    "statement": "For an integer k the upper and lower words accept respectively multiples of den(U) and den(V), and all walks together accept exactly their union.",
+    "quote": "More generally, an integer multiple \\(k\\) can use some\nwalk exactly when \\(\\operatorname{den}(U)\\mid k\\) or\n\\(\\operatorname{den}(V)\\mid k\\), with the two tests corresponding to the\nupper and lower words. Apply the same argument to the scaled pair.",
+    "dependencies": [
+      "suffix-product",
+      "forced-exchange",
+      "uniform-reversal"
+    ],
+    "assumptions": [
+      "One positive three-section chart with integral endpoints. Walks may revisit orders."
+    ],
+    "declaration": "Obstructions.Physical.word_weights",
+    "invalidated_by": "A detour accepting a multiple outside both classes or a qualifying multiple that fails."
+  },
+  {
+    "key": "obstruction-supports",
+    "statement": "At the illustrated odds the upper word passes exactly primes other than three and the lower exactly primes other than two, for the fixed witness and for uniform testing.",
+    "quote": "Figure~\\ref{fig:hex} gives a state for which both congruences fail.\nAt \\(p=3\\) take the lower route. At every other prime take the upper\none.",
+    "dependencies": [
+      "suffix-product",
+      "uniform-reversal"
+    ],
+    "assumptions": [
+      "A prime and either the specified pair or the whole compatible endpoint group."
+    ],
+    "declaration": "Obstructions.Physical.obstruction_supports",
+    "invalidated_by": "A prime at which either stated word support is incorrect in either scope."
+  },
+  {
+    "key": "catalogue-minimum",
+    "statement": "For every budget, a uniform physical unit split with at most that many active terms exists exactly when a nonempty sublist of at most that length has gcd one. Whenever feasible both minima coincide and are attained.",
+    "quote": "For a fixed finite catalogue of longer cascade routes, test each word on every compatible pair. A positive multiplier always works by clearing the denominators of the exchanges successively. Every admissible multiplier is divisible by the least positive one, since a nonzero remainder would work as well.\nThese least multipliers are the word weights. As in Section~\\ref{sec:scalar}, the minimum branch count, when finite, is the least number of weights with gcd one.",
+    "dependencies": [
+      "forced-exchange",
+      "suffix-product",
+      "compatible"
+    ],
+    "assumptions": [
+      "Any finite catalogue of physical words between the same two orders, nonzero rational odds and simultaneous testing on all compatible pairs."
+    ],
+    "declaration": "Obstructions.Filter.physical_minimum",
+    "invalidated_by": "A feasible budget on just one side of the test or a feasible catalogue without both optimizers."
+  },
+  {
+    "key": "signed-transport",
+    "statement": "A single finite list of signed coefficients of sum one and bounded words transports all compatible pairs, recombines at both endpoints and preserves every future output.",
+    "quote": "The fixed finite list of words and coefficients transports every\ncompatible pair integrally, recovers both endpoints by addition and\npreserves the output for every subsequent rational input. The factors need not\nbe least weights. This direct proof avoids enumerating all permutations.",
+    "dependencies": [
+      "word-clearing",
+      "finite-factors",
+      "prime-word",
+      "future-output"
+    ],
+    "assumptions": [
+      "Positive rational odds, two permutations of one list, and a stopped clock until recombination."
+    ],
+    "declaration": "Obstructions.Filter.signed_transport",
+    "invalidated_by": "A compatible family lacking such a common finite list."
+  },
+  {
+    "key": "scalar-local",
+    "statement": "Total one is attainable exactly when the weights have gcd one, equivalently when each prime has one route serving all tested states.",
+    "quote": "The attainable total multipliers are exactly \\(g\\Z\\), where\n\\(g=\\gcd_{q\\in Q}d_q\\). In particular the following are equivalent.\n\\begin{enumerate}\n\\item A scalar split of total one works uniformly on \\(H\\).\n\\item For every prime \\(p\\), one route in \\(Q\\) is \\(p\\)-integral on every\n      member of \\(H\\). The route may depend on \\(p\\).\n\\item The route weights have greatest common divisor one.\n\\end{enumerate}",
+    "dependencies": [
+      "scalar-totals",
+      "route-weight"
+    ],
+    "assumptions": [
+      "A fixed finite catalogue and a finite generating list. The chosen route may depend on the prime."
+    ],
+    "declaration": "Obstructions.ScalarChart.scalar_criterion",
+    "invalidated_by": "A prime-local cover with no unit plan or a unit plan with a common prime divisor.",
+    "background": [
+      "StacksLocal"
+    ]
+  },
+  {
+    "key": "active-budget",
+    "statement": "At every budget m a unit plan with at most m active terms exists exactly when a nonempty sublist of size at most m has gcd one.",
+    "quote": "For each budget \\(m\\), total one is possible with at most \\(m\\) nonzero\ncoefficients exactly when some nonempty sublist of at most \\(m\\) route\nweights has gcd one. Delete zero terms in one direction. In the other,\napply the theorem to the sublist and put zero on every omitted route.",
+    "dependencies": [
+      "route-weight",
+      "scalar-totals"
+    ],
+    "assumptions": [
+      "Fixed finite catalogue, finite generators, and nonzero coefficients counted by position."
+    ],
+    "declaration": "Obstructions.ScalarSupport.matrix_budget",
+    "invalidated_by": "A budget feasible for only one of these two tests."
+  },
+  {
+    "key": "comparison-count",
+    "statement": "The minimum number of distinct ordered cell comparisons in an obstructing list is four.",
+    "quote": "By balance every participating row must occur among the tails, so at\nleast four distinct comparisons are necessary, even with repetitions.\nThus four is the exact comparison minimum for this table.",
+    "dependencies": [
+      "levels",
+      "cycle"
+    ],
+    "assumptions": [
+      "The fixed table, allowing repetitions."
+    ],
+    "declaration": "Obstructions.Lengths.distinct_comparisons",
+    "invalidated_by": "A certificate with fewer distinct pairs or a failure of the exhibited one.",
+    "background": [
+      "Fishburn2001"
+    ]
+  },
+  {
+    "key": "physical-supports",
+    "statement": "For any fixed odds and compatible pair the two shortest word supports cover all test labels and their downward closures give all feasible sets in either scope.",
+    "quote": "Let \\(F\\) be the primes at which the upper word's additional reading \\(U\\) is integral for the required pairs. Define\n\\(G\\) likewise using \\(V\\). The first exchange of any walk tests\n\\(U\\) or \\(V\\). The corresponding shortest word requires only that one\nextra reading. Thus the feasible sets are exactly \\(2^F\\cup 2^G\\),\nincluding when detours are allowed. By~\\eqref{eq:cross}, a prime outside\n\\(F\\) divides \\(B\\), and one outside \\(G\\) divides \\(A\\). Coprimality\ngives \\(F\\cup G=P\\).",
+    "dependencies": [
+      "word-weights",
+      "physical-joint",
+      "suffix-product",
+      "forced-exchange"
+    ],
+    "assumptions": [
+      "One common itinerary for all requested prime tests and pairs in scope. Detours allowed."
+    ],
+    "declaration": "Obstructions.Physical.classification",
+    "invalidated_by": "A jointly feasible set contained in neither support or an uncovered prime."
+  },
+  {
+    "key": "sharp-weights",
+    "statement": "For every positive coprime A,B the witness realizes first odds ratio A/B and requires precisely multiples of B above and A below. Even arbitrary detours accept only their union.",
+    "quote": "The reduced denominators of \\(U,V\\) are exactly \\(B,A\\).\nFor any other compatible pair, equation~\\eqref{eq:cross} shows that\nthe two denominators divide \\(B,A\\), respectively. Thus the displayed\npair already imposes every restriction required for uniform transport.\nIn particular, for every positive coprime \\(A,B\\) the two clearing\nfactors in Theorem~\\ref{thm:three} are simultaneously sharp for suitable\nthird odds. Empty products equal one, so the construction includes\n\\(P=\\varnothing\\), an empty support, equal supports and nested supports.",
+    "dependencies": [
+      "suffix-product",
+      "word-weights"
+    ],
+    "assumptions": [
+      "The constructed odds and endpoint pair, with any signed integer multiplier."
+    ],
+    "declaration": "Obstructions.Physical.sharp_weights",
+    "invalidated_by": "A failed qualifying multiple, a successful nonmultiple on a named word or a detour outside both classes."
+  },
+  {
+    "key": "facet-cover",
+    "statement": "A nonempty selection of facet routes admits total one precisely when it covers all labels.",
+    "quote": "For the graph of Theorem~\\ref{thm:transfer}, a nonempty selection of\nroutes admits a scalar split of total one on \\(\\Z\\) if and only if the\ncorresponding facets cover \\(U\\).",
+    "dependencies": [
+      "restriction-supports",
+      "scalar-local"
+    ],
+    "assumptions": [
+      "Injective prime assignment on a finite label set. Selected facets may repeat."
+    ],
+    "declaration": "Obstructions.ScalarSupport.selection",
+    "invalidated_by": "A covering selection without a split or a noncover with one."
+  },
+  {
+    "key": "active-minimum",
+    "statement": "If a unit plan exists, the minimum active count and minimum gcd-one sublist length agree and both have optimizers.",
+    "quote": "Whenever a plan exists, the least feasible budget is attained on both\nsides. This works even for a catalogue with repeated routes.",
+    "dependencies": [
+      "active-budget"
+    ],
+    "assumptions": [
+      "A finite route catalogue with an attainable unit total."
+    ],
+    "declaration": "Obstructions.ScalarSupport.matrix_minimum",
+    "invalidated_by": "An attainable instance with unequal minima."
+  },
+  {
+    "key": "physical-converse",
+    "statement": "Each prescribed cover occurs as the two exact word supports for one integral pair and simultaneously for the full endpoint group with the same odds.",
+    "quote": "For every prescribed cover \\(F,G\\) the same odds and a single pair\nattain the specified supports both individually and uniformly.",
+    "dependencies": [
+      "suffix-product",
+      "forced-exchange",
+      "sharp-weights"
+    ],
+    "assumptions": [
+      "Finite injectively labelled primes and any two sets covering them, including empty and coincident supports."
+    ],
+    "declaration": "Obstructions.Physical.realize",
+    "invalidated_by": "A cover for which no common witness realizes both scopes."
+  },
+  {
+    "key": "overlapping-cover",
+    "statement": "At odds (2,3,14) the displayed pair has U=17/3 and V=3/2. Both words pass at five while no itinerary passes jointly at two and three in either scope.",
+    "quote": "For instance, take \\(P=\\{2,3,5\\}\\), \\(F=\\{2,5\\}\\) and \\(G=\\{3,5\\}\\).\nThen \\(A=2,\\ B=3,\\ k=7\\). The odds \\(2,3,14\\) give the endpoints\n\\((5,7,0)\\) and \\((2,1,0)\\), with \\(U=17/3\\) and \\(V=3/2\\).\nBoth words pass at \\(5\\). No walk passes at \\(2\\) and \\(3\\) together.",
+    "dependencies": [
+      "sharp-weights",
+      "suffix-product",
+      "forced-exchange"
+    ],
+    "assumptions": [
+      "The constructed pair (5,7,0) to (2,1,0) and uniform testing at the same odds."
+    ],
+    "declaration": "Obstructions.Physical.overlapping_example",
+    "invalidated_by": "One word failing at five, a common walk at two and three or a different displayed reading."
+  },
+  {
+    "key": "endpoint-local",
+    "statement": "For the entire compatible endpoint group a finite signed plan of total one exists exactly when every prime has a walk working on the whole group.",
+    "quote": "Taking the\ncatalogue of simple paths gives the all-walk test by cycle erasure.\nFor a disconnected graph the empty plan attains just zero, agreeing\nwith the convention that the empty gcd is zero.",
+    "dependencies": [
+      "generators",
+      "scalar-local",
+      "cycle-erasure",
+      "scalar-totals",
+      "route-weight"
+    ],
+    "assumptions": [
+      "Finite directed graph and mutually inverse rational chart matrices."
+    ],
+    "declaration": "Obstructions.ScalarChart.endpoint_split",
+    "invalidated_by": "A graph where the all-pairs local test and all-pairs recombination differ."
+  },
+  {
+    "key": "no-tensor",
+    "statement": "The specified eight-level tensor restriction family cannot be realized by a three-section reversal in either scope.",
+    "quote": "Any family \\(2^F\\cup 2^G\\) has at most two facets. The eight-facet family\nof Theorem~\\ref{thm:tensor} therefore has a scalar chart realization\nbut no three-section reversal realization.",
+    "dependencies": [
+      "physical-supports",
+      "tensor-deletion"
+    ],
+    "assumptions": [
+      "Any assignment of a prime to each level and positive rational odds."
+    ],
+    "declaration": "Obstructions.Physical.no_tensor",
+    "invalidated_by": "A reversal realizing precisely all proper subsets on those labels."
+  },
+  {
+    "key": "physical-classification",
+    "statement": "The realizable feasible families are exactly unions of the two power sets of a cover, separately for fixed-pair and all-pairs testing.",
+    "quote": "Fix a finite set \\(P\\) of primes. For three labelled sections with\npositive rational odds and reversal \\(012\\to210\\) call\n\\(S\\subseteq P\\) feasible if a single walk keeps all registers\n\\(p\\)-integral for every \\(p\\in S\\). Require this either for one\ncompatible integral endpoint pair or uniformly for every such pair.\nIn the uniform case the walk is chosen before both the prime and the\npair. In either interpretation the possible families are precisely\n\\[\n              2^F\\cup 2^G,\\qquad F,G\\subseteq P,\\quad F\\cup G=P.\n\\]",
+    "dependencies": [
+      "physical-converse",
+      "physical-supports"
+    ],
+    "assumptions": [
+      "A finite set of distinct test primes and reversal of three positive rational sections. One itinerary precedes the state and prime tests."
+    ],
+    "declaration": "Obstructions.Physical.two_faces_iff",
+    "invalidated_by": "A realizable family outside the description or an unrealizable two-set cover."
+  },
+  {
+    "key": "facet-minimum",
+    "statement": "Whenever a nonempty cover exists its minimum size equals the minimum active count for actual scalar branch plans.",
+    "quote": "For the graph of Theorem~\\ref{thm:transfer}, a nonempty selection of\nroutes admits a scalar split of total one on \\(\\Z\\) if and only if the\ncorresponding facets cover \\(U\\). Thus the minimum number of active\nbranches equals the minimum size of a nonempty facet cover, whenever a\ncover exists.",
+    "dependencies": [
+      "facet-cover"
+    ],
+    "assumptions": [
+      "The fixed catalogue of facet branches admits a nonempty cover, including when there are no labels."
+    ],
+    "declaration": "Obstructions.ScalarSupport.minimum_active",
+    "invalidated_by": "Distinct values for the two minima."
+  },
+  {
+    "key": "unbounded-branches",
+    "statement": "Each positive m occurs as the exact minimum active count on a scalar graph with all m singleton facets.",
+    "quote": "The gap can be arbitrarily large in general chart graphs. If \\(U\\) has\n\\(m\\ge2\\) elements and the facets are its \\(m\\) singletons, every route\nis required for a split.",
+    "dependencies": [
+      "facet-minimum"
+    ],
+    "assumptions": [
+      "A positive number of labels and the family generated by its singletons."
+    ],
+    "declaration": "Obstructions.ScalarSupport.arbitrary_minimum",
+    "invalidated_by": "A positive m that cannot be attained by this construction."
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "base_version": 1,
+  "revision_notes": "Version 2 leads with two fixed physical reversal words, a sharp example and a classification of simultaneous prime tests. The new Lean proofs derive integer scores from real products with ties, connect invertible matrices to all-walk and minimum-branch criteria, and prove uniform bounded transport and signed recombination for initialized cascades of arbitrary length. The parity example distinguishes three execution rules. The revision separates comparison counts from deletion minimality, checks the printed tableau patterns, narrows literature claims and links the proof snapshot to exact manuscript passages. The longer-cascade lower-bound question remains open.",
+  "plain_summary": "Reordering three digital filter sections can force a fractional value into a register that stores only integers. Two copies of the signal state, scaled by signed whole numbers and moved along different routes before the clock restarts, always suffice. A table of sixteen ordered cells shows why a general network can meet more combinations of local tests than these three sections can.",
+  "keywords": ["initialized digital filters", "adjacent exchanges", "additive measurement", "tensor filtrations", "local-to-global obstructions", "Young tableaux"],
+  "ai_provenance": {
+    "models": ["Lean 4.34.0", "Mathlib v4.34.0", "Lake", "leanchecker", "Python 3", "ChatGPT", "Codex"],
+    "human_role": "Pauli Rikula supplied the original article, set the mathematical questions and directed the revision. ChatGPT and Codex assisted with research, formal proofs, computation and writing. The author retains responsibility for review and the publication decision."
+  },
+  "requested_tcb": "TCB-0",
+  "source_repo_url": "https://github.com/kummahiih/tensor-cascade-obstructions",
+  "source_commit_sha": "4f97313daf4a30ddcd1b557a48491f3ec37b88ab",
+  "pdf_commit": "66c2d5ec1f20f9070cd1c433d06b49aa4fd73f00",
+  "pdf_path": "paper/tensor-cascade-obstructions-v2.pdf",
+  "allow_social_reposting": false
+}

@@ -1,67 +1,94 @@
 # Local-to-Global Obstructions in Tensor Filtrations and Digital Filter Cascades
 
-**Pauli Rikula · Revised manuscript · 24 December 2026**
+**Pauli Rikula · Version 2 · 27 December 2026**
 
-[Published v1](https://certxiv.org/abs/certxiv:2612.00183v1) · [Revised LaTeX](paper/tensor-cascade-obstructions.tex) · [Bibliography](paper/references.bib) · [Revision notes](paper/REVISION.md) · [Proof entry point](Obstructions.lean)
+[Read the paper](paper/tensor-cascade-obstructions-v2.pdf) · [LaTeX](paper/tensor-cascade-obstructions.tex) · [Bibliography](paper/references.bib) · [Review response](paper/REVISION.md) · [Proof correspondence](verification/COVERAGE.md)
 
-A three-section digital filter can have integral states at both ends of a reversal even when either first exchange would make a register fractional. Two fixed routes with signed integer multipliers always suffice. Proposition 12 characterizes exactly which sets of primes can share a route. It also explains why the eight maximal restrictions of the 4 × 4 tensor example require more freedom than a three-section reversal allows.
+At odds (2, 3, 10), reversing three initialized sections takes (9, 5, 0)
+to (3, 1, 0). Either first move needs a fraction. The two shortest words
+can instead carry three copies and minus two copies. Adding the results
+before the next input recovers the required registers. Every three-section
+reversal with positive rational odds has a two-word solution. The two
+signed coefficients can be chosen before the compatible pair is known.
 
-## Reproduce the proofs
+Proposition 12 characterizes exactly the prime sets one walk can serve
+simultaneously. They are the subsets of either member of a two-set cover.
+Every cover occurs, with the same odds and witness for individual and
+uniform testing. Freely chosen scalar charts realize any finite nonempty
+downward-closed family. Our strict 4 × 4 tensor table needs eight maximal
+feasible sets and separates these models.
 
-Check out the [proof revision cited in §7.1](https://github.com/kummahiih/tensor-cascade-obstructions/tree/fd84f49e61b363d1a29083bdca47e1cd1bcc0a8a) or use this checkout. Both carry the same [proof manifest](PROOFS.sha256). With Lean 4.34.0, Lake, Bash and GNU coreutils, run these commands from the repository root.
+For longer cascades, one word per prime takes at most n(n−1) exchanges
+uniformly on all compatible pairs. Finitely many such words allow signed
+recombination. For any fixed finite catalogue, the minimum number of
+active branches, when feasible, equals the size of a smallest sublist
+whose weights have gcd one. Whether any two orders of four or more
+sections require three branches remains open.
 
-```sh
-sha256sum -c PROOFS.sha256
+## Status and immutable inputs
+
+[Version 1](https://certxiv.org/abs/certxiv:2612.00183v1) has a hosted
+TCB-0 result. Its [historical record](verification/HISTORY.md) distinguishes
+15 individual automatic checks from the 23 author mappings. Version 2 is
+prepared for author submission. It has no hosted replay or new review yet.
+
+| Input | Snapshot |
+|---|---|
+| Proof revision cited in §7.1 and selected for the journal | [4f97313daf4a30ddcd1b557a48491f3ec37b88ab](https://github.com/kummahiih/tensor-cascade-obstructions/tree/4f97313daf4a30ddcd1b557a48491f3ec37b88ab) |
+| Publication PDF, TeX and BibTeX | [66c2d5ec1f20f9070cd1c433d06b49aa4fd73f00](https://github.com/kummahiih/tensor-cascade-obstructions/tree/66c2d5ec1f20f9070cd1c433d06b49aa4fd73f00/paper) |
+| Lean | 4.34.0, Linux x86-64 |
+| Mathlib | v4.34.0, 5ed2965256430c3649e86755f9576b54eca72435 |
+
+The paper is packaged after the proof commit so it can cite that commit
+without a circular hash. Use the paper from the packaging revision and
+the Lean files from the proof revision. Both share the [same manifest](PROOFS.sha256).
+See [verification instructions and evidence](verification/README.md).
+
+## Replay
+
+From the repository root with the pinned Lean and Lake available, run
+
+```bash
 bash check.sh
 ```
 
-The check builds the root module, runs [the declaration audit](scripts/Audit.lean) and replays the root and its imports with `lake env leanchecker -v --fresh Obstructions`. No external Lean packages, data downloads, Python scripts or numerical solvers are required. The proofs use the bundled Init library. The audit uses Lean's own elaboration and environment APIs.
+This checks the manifest, obtains the Mathlib cache for the real logarithm
+import when needed, builds the root library, audits every compiled project
+constant and runs a fresh kernel replay. The first run requires network
+access to the pinned dependencies. The inventory includes 1,810 constants
+in 37 project modules. Of 1,075 theorem constants, 334 are public source
+theorems. All axiom dependencies belong to the allowed set of
+`propext`, `Classical.choice` and `Quot.sound`.
 
-The audit checks every compiled declaration in each project proof module, including private and generated declarations. It rejects missing imports and axiom dependencies outside `propext`, `Classical.choice` and `Quot.sound`. The current count is 145 public source theorems. This count includes supporting lemmas. It is separate from the number of claims listed by an archive.
+## Read and reproduce the results
 
-The [certXiv v1 record](https://certxiv.org/abs/certxiv:2612.00183v1#verification-record) reports TCB-0 for [the v1 submission commit](https://github.com/kummahiih/tensor-cascade-obstructions/tree/086d0231135a2f34b6c8d5536add441bb55227ae). The revised manuscript and its additional proofs await a separate archive replay.
+The [correspondence](verification/COVERAGE.md) links 186 entries to exact
+source passages and compiled types. It includes all twelve numbered
+results, the transitions between them and the surviving keys from
+Version 1. The [64 mappings](paper/claims.json) selected for the journal
+use 64 distinct full declaration names. Selection requests a check.
+Actual outcomes will be available only after the journal runs its replay.
 
-## Where to start
+| Topic | Main proofs | Further detail |
+|---|---|---|
+| Positive products, ties, certificates and deletions | [Lengths](Obstructions/Lengths.lean), [Equations](Obstructions/Equations.lean), [Patterns](Obstructions/Patterns.lean), [Tensor](Obstructions/Tensor.lean) | [Exact arithmetic diagnostics](verification/examples.log) |
+| Rational charts, generated endpoint groups, walks and active terms | [ScalarChart](Obstructions/ScalarChart.lean), [ScalarPlans](Obstructions/ScalarPlans.lean), [ScalarMinimum](Obstructions/ScalarMinimum.lean) | [Scalar proofs](paper/scalar-notes.md) |
+| Initialized ticks, suffixes, local words and recombination | [FilterClock](Obstructions/FilterClock.lean), [FilterSplit](Obstructions/FilterSplit.lean), [FilterMinimum](Obstructions/FilterMinimum.lean) | [Filter and parity proofs](paper/filter-notes.md) |
+| Three-section walks and joint supports | [Physical](Obstructions/Physical.lean), [PhysicalSplit](Obstructions/PhysicalSplit.lean), [PhysicalWalk](Obstructions/PhysicalWalk.lean) | [Physical proofs](paper/physical-notes.md) |
 
-All theorem names below are in the namespace `Obstructions`. The right-hand column gives a selection of entry points in each module.
+Use Python 3.10 or later, Poppler, pdfLaTeX and BibTeX. The LaTeX source
+uses Latin Modern, AMS packages, TikZ, booktabs, geometry, microtype,
+titlesec, fancyhdr and hyperref. The build fixes the PDF date. Different
+TeX distributions may produce different bytes.
 
-| Claim | Lean module and declarations |
-| --- | --- |
-| Integer scores from sample gaps and translation to nonnegative scores | [Rounding](Obstructions/Rounding.lean) · `integer_fit`, `nonnegative` |
-| Balanced lists, the strict 4 × 4 table and every proper rectangle | [Tensor](Obstructions/Tensor.lean) · `cancellation`, `table_strict`, `witness_iff` |
-| Assembling and closing category equations | [Equations](Obstructions/Equations.lean) · `Term.edges_iff`, `closed_certificate` |
-| Complementary prime supports and facet covers | [Transfer](Obstructions/Transfer.lean) · `joint_iff`, `split_iff_cover` |
-| Realization of any finite downward-closed family, necessity of facets and the eight-vertex bound | [Link](Obstructions/Link.lean) · `realize`, `necessary`, `tensor_transfer`, `eight_routes`, `eight_vertices` |
-| Uniform testing on the endpoint group from integer matrix rows | [Endpoint](Obstructions/Endpoint.lean) · `finite_test`, `route_iff` |
-| Clearing physical entries simultaneously | [Weights](Obstructions/Weights.lean) · `least_positive`, `route_iff` |
-| Signed scalar coefficients and all attainable totals | [Scalar](Obstructions/Scalar.lean) · `plan_iff`, `local_iff` |
-| Local routes and uniform recombination for lists of physical entries | [Routes](Obstructions/Routes.lean) · `totals`, `local_to_split` |
-| Connecting orders using at most n(n−1) exchanges under descent closure | [Sorting](Obstructions/Sorting.lean) · `connected` |
-| Suffix coordinates, triangular inversion and path independence | [Basis](Obstructions/Basis.lean) · `readings_eq_iff`, `readings_decode`, `transport_comp` |
-| Prime-local arithmetic, descent closure and a route for all compatible columns | [Descent](Obstructions/Descent.lean) · `row_swap`, `ratio_local`, `closed`, `uniform_route` |
-| Unique rational clock intertwiner, exact reachability for odds 2, 3, 10 and the uniform 3 and −2 split | [Cascade](Obstructions/Cascade.lean) · `commutes_iff`, `target_to_source`, `all_paths_iff`, `endpoint_split`, `isolated` |
-| Uniform reversal for three rational odds | [Reversal](Obstructions/Reversal.lean) · `Chart.upper_iff`, `Chart.lower_iff`, `two_routes` |
-| Coordinate splitting, flat and nested domains and the physical five-edge execution | [Parity](Obstructions/Parity.lean) · `coordinate_split`, `flat_sink_iff`, `nested_sink_iff`, `execution_iff`, `no_swap_split` |
-| Two covering sets of primes in a physical reversal | [TwoFaces](Obstructions/TwoFaces.lean) · `joint_iff`, `covers`, `exact_supports`, `realize` |
-
-## Interpretation of the proofs
-
-The text takes logarithms, chooses a real scale and bounds the floor errors. Lean uses the resulting inequalities on integer samples to preserve ties and strict comparisons simultaneously. The graph equations operate on closed edge sets. Balance still counts repeated arrows.
-
-For general rational charts the inputs are coordinate matrices relative to the source, each given by integer rows over a positive common denominator. Lean constructs the finite test set and proves it works for the entire endpoint group. The passage to these matrices and the finite choice of simple routes are explained in the manuscript.
-
-For each prime the labels are indexed in nondecreasing valuation order. Lean proves the local arithmetic and the descent condition for rational suffix readings. The three-section reversal results admit arbitrary walks. In Proposition 12 the same walk must satisfy every requested prime and every specified pair. All rewrites take place between ticks.
-
-## Build the paper
-
-Use a TeX Live installation with pdfLaTeX, BibTeX, Latin Modern, the AMS packages, PGF/TikZ and the standard LaTeX extra packages.
-
-```sh
-cd paper
-pdflatex -halt-on-error tensor-cascade-obstructions.tex
-bibtex tensor-cascade-obstructions
-pdflatex -halt-on-error tensor-cascade-obstructions.tex
-pdflatex -halt-on-error tensor-cascade-obstructions.tex
+```bash
+bash scripts/build_paper.sh
+python3 scripts/check_examples.py --certificates
+python3 -B scripts/map_claims.py
+python3 -B scripts/validate_release.py
 ```
 
-The PDF contains the statement-to-proof table and the pinned verification revision. ChatGPT and Codex assisted with the mathematical arguments, literature review, manuscript and Lean development.
+The Python checks supplement the Lean proofs. ChatGPT and Codex assisted
+with research, proofs, the manuscript and computation. Pauli Rikula
+supplied the original article and the research questions and retains the
+publication decision.
