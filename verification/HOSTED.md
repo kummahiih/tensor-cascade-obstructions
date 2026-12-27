@@ -52,10 +52,14 @@ records correspond to 77 public names and two private helpers.
 
 ## Review and scope
 
-As of 14:54 UTC on 27 December 2026 the [Version 2 AI review](https://certxiv.org/abs/certxiv:2612.00183v2#ai-review)
-was queued without a score. Kernel replay checks formal statements. It
-does not assess exposition or novelty. Whether some pair of orders on
-four or more sections requires three active branches remains open.
+The [Version 2 AI review](https://certxiv.org/abs/certxiv:2612.00183v2#ai-review)
+completed on 27 December 2026 at 14:55:40 UTC. It scored the paper
+**80/100, Sound — Minor Revisions**, with 5/5 for methodological soundness.
+The [review notes](REVIEW-V2.md) trace its reproducibility concern to
+the separate proof and publication commits, identify the finite-set
+qualification and explain what is formalized about repeated paths.
+Whether some pair of orders on four or more sections requires three
+active branches remains open.
 
 ## Publication and proof correspondence
 

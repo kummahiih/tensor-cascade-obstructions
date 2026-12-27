@@ -7,7 +7,7 @@ Report SHA-256 92b1392dabce59c66347c4bc8f5118c2ed71f2947e06a8807c94ffdc5fcb3b27
 Replay root 33318fcaf625c545c6e41cd0aadaf3aa171ef0288d6c9e706fd0a91124d10ec7
 Kernel replay and standard axioms only confirmed for 423 reported names.
 Full names in replay: 334 public source theorems, 186 mapped, 64 author selections.
-Review queued_cli None
+Review completed 80
 All 64 author mappings have exact passages and matching metadata.
 author 64 journal declaration checks, 64 exact job matches out of 64
 automatic 15 journal declaration checks, 15 exact job matches out of 26

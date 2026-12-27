@@ -32,7 +32,10 @@ on 27 December 2026 and earned **TCB-0 · Kernel-Verified**. The
 [hosted replay](verification/HOSTED.md) checked all 37 proof modules.
 All 64 author mappings and 15 of 26 automatic entries have individual
 checks. The remaining 11 entries came from the earlier edition.
-The [historical record](verification/HISTORY.md) covers Version 1.
+The [Version 2 AI review](https://certxiv.org/abs/certxiv:2612.00183v2#ai-review)
+scored the article 80/100 and recommended minor revisions.
+See the [review notes](verification/REVIEW-V2.md) and the separate
+[Version 1 history](verification/HISTORY.md).
 
 | Input | Snapshot |
 |---|---|
