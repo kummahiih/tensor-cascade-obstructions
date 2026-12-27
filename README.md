@@ -28,8 +28,10 @@ sections require three branches remains open.
 ## Status and immutable inputs
 
 [Version 2](https://certxiv.org/abs/certxiv:2612.00183v2) was published
-on 27 December 2026. The [hosted verification record](verification/HOSTED.md)
-separates the kernel replay from checks for each registered declaration.
+on 27 December 2026 and earned **TCB-0 · Kernel-Verified**. The
+[hosted replay](verification/HOSTED.md) checked all 37 proof modules.
+All 64 author mappings and 15 of 26 automatic entries have individual
+checks. The remaining 11 entries came from the earlier edition.
 The [historical record](verification/HISTORY.md) covers Version 1.
 
 | Input | Snapshot |

@@ -1,0 +1,27 @@
+scan position	automatic key	ID	first edition	direct v2 record	full name in v2 report	compiled name	file	line	also registered as
+1	readings_length	10459	v2	yes	yes	Obstructions.Basis.readings_length	Obstructions/Basis.lean	17	—
+2	good_iff	10460	v2	yes	yes	Obstructions.Basis.good_iff	Obstructions/Basis.lean	20	—
+3	row_linear	10461	v2	yes	no	_private.Obstructions.Basis.0.Obstructions.Basis.row_linear	Obstructions/Basis.lean	23	—
+4	readings_linear	10462	v2	yes	yes	Obstructions.Basis.readings_linear	Obstructions/Basis.lean	33	—
+5	lead_ne_zero	10463	v2	yes	no	_private.Obstructions.Basis.0.Obstructions.Basis.lead_ne_zero	Obstructions/Basis.lean	45	—
+6	row_difference	10464	v2	yes	yes	Obstructions.Basis.row_difference	Obstructions/Basis.lean	51	—
+7	readings_eq_iff	10465	v2	yes	yes	Obstructions.Basis.readings_eq_iff	Obstructions/Basis.lean	65	—
+8	readings_decode	10466	v2	yes	yes	Obstructions.Basis.readings_decode	Obstructions/Basis.lean	91	—
+9	decode_readings	10467	v2	yes	yes	Obstructions.Basis.decode_readings	Obstructions/Basis.lean	110	—
+10	transport_refl	10468	v2	yes	yes	Obstructions.Basis.transport_refl	Obstructions/Basis.lean	118	—
+11	transport_comp	10469	v2	yes	yes	Obstructions.Basis.transport_comp	Obstructions/Basis.lean	122	—
+12	tick_eq	9553	v1	yes	yes	Obstructions.Cascade.tick_eq	Obstructions/Cascade.lean	15	—
+13	swap_tick	9554	v1	yes	yes	Obstructions.Cascade.swap_tick	Obstructions/Cascade.lean	18	—
+14	swap_next	9555	v1	yes	yes	Obstructions.Cascade.swap_next	Obstructions/Cascade.lean	31	—
+15	swap_iff	9556	v1	yes	yes	Obstructions.Cascade.swap_iff	Obstructions/Cascade.lean	55	—
+16	clock_onto	9557	v1	no	yes	Obstructions.Cascade.clock_onto	Obstructions/Cascade.lean	61	—
+17	commutes_iff	9558	v1	no	yes	Obstructions.Cascade.commutes_iff	Obstructions/Cascade.lean	72	forced-exchange
+18	cast_ne_zero	9559	v1	no	no	_private.Obstructions.Cascade.0.Obstructions.Cascade.cast_ne_zero	Obstructions/Cascade.lean	95	—
+19	integral_swap_iff	9560	v1	no	yes	Obstructions.Cascade.integral_swap_iff	Obstructions/Cascade.lean	98	—
+20	guard_cast	9561	v1	no	no	_private.Obstructions.Cascade.0.Obstructions.Cascade.guard_cast	Obstructions/Cascade.lean	126	—
+21	Step.chart_preserved	9562	v1	no	yes	Obstructions.Cascade.Step.chart_preserved	Obstructions/Cascade.lean	132	—
+22	Reach.chart_preserved	9563	v1	no	yes	Obstructions.Cascade.Reach.chart_preserved	Obstructions/Cascade.lean	150	—
+23	reach_endpoint	9564	v1	no	yes	Obstructions.Cascade.reach_endpoint	Obstructions/Cascade.lean	162	—
+24	endpoint_iff	9565	v1	no	yes	Obstructions.Cascade.endpoint_iff	Obstructions/Cascade.lean	174	—
+25	via102_iff	9566	v1	no	yes	Obstructions.Cascade.via102_iff	Obstructions/Cascade.lean	201	—
+26	via021_iff	9567	v1	no	yes	Obstructions.Cascade.via021_iff	Obstructions/Cascade.lean	213	—

@@ -1,0 +1,28 @@
+Commit: 4f97313daf4a30ddcd1b557a48491f3ec37b88ab
+Files hashed: 61 · SHA-256 Merkle Root: 33318fcaf625c545c6e41cd0aadaf3aa171ef0288d6c9e706fd0a91124d10ec7
+[machine] before lake build: memory 7.7 GB total, 6.8 GB available, disk 15.4 GB free.
+[lake build] exit 0 (peak memory 2.4 GB)
+  | .3s)
+  | ✔ [1981/1996] Built Obstructions.ScalarChart (1.4s)
+  | ✔ [1982/1996] Built Obstructions.FilterSort (1.0s)
+  | ✔ [1984/1996] Built Obstructions.PhysicalSplit (917ms)
+  | ✔ [1985/1996] Built Obstructions.ScalarPlans (930ms)
+  | ✔ [1986/1996] Built Obstructions.FilterSplit (1.4s)
+  | ✔ [1987/1996] Built Obstructions.PhysicalPairs (1.1s)
+  | ✔ [1988/1996] Built Obstructions.ScalarSupport (841ms)
+  | ✔ [1989/1996] Built Obstructions.FilterExtras (1.4s)
+  | ✔ [1990/1996] Built Obstructions.FilterGuard (505ms)
+  | ✔ [1991/1996] Built Obstructions.Physical (1.3s)
+  | ✔ [1992/1996] Built Obstructions.ScalarMinimum (967ms)
+  | ✔ [1993/1996] Built Obstructions.FilterMinimum (745ms)
+  | ✔ [1994/1996] Built Obstructions.Lengths (8.0s)
+  | ✔ [1995/1996] Built Obstructions (1.7s)
+  | Build completed successfully (1996 jobs).
+[leanchecker] exit 0 (peak memory 2.1 GB)
+  | Checked 37 modules in 3 batches of up to 16 (LEAN_NUM_THREADS=1).
+  | $ lake env leanchecker Obstructions.Basis Obstructions.Cascade Obstructions.Descent Obstructions.Endpoint Obstructions.Equations Obstructions.FilterClock … (+31 more)
+[lean-build] 37 Lean files compiled; Lean names 423 theorems in them, including any it generates itself, and its kernel checked each one. Only the first 15 names found are listed on the article. A theorem that the author links to a claim is looked up among all of them by its full name.
+[lean-axioms] Lean lists the axioms behind every theorem in the compiled files. None rests on an axiom other than its standard three (propext, Classical.choice and Quot.sound).
+[lean-build] 1 files with theorems were not compiled by lake build (no library imports them), or could not be told apart from another file of the same module name, so their theorems were not credited as kernel-checked and are not listed: scripts/Audit.lean
+No verify*.py script at the top of the repository or of its anc folder, and none listed in certxiv.json; no Python was run.
+[claims] The author linked claims to 64 declarations. 64 are among the theorems Lean's kernel checked here, by full name.

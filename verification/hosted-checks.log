@@ -2,89 +2,104 @@ Edition https://certxiv.org/abs/certxiv:2612.00183v2
 TeX SHA-256 42c7b1511f9514ea01e9e17eb1cd7f185614189a6fa64364b9150ca6dc2eef5f
 PDF SHA-256 b305ba4dbd1f35aae9dc7a93476001d06a5ef0326f99df40a5060c96b67e266b 325060 bytes
 Submitted proof SHA 4f97313daf4a30ddcd1b557a48491f3ec37b88ab
-Journal replay job-215d008e2f34 queued tier TCB-3
+Journal replay job-215d008e2f34 verified tier TCB-0
+Report SHA-256 92b1392dabce59c66347c4bc8f5118c2ed71f2947e06a8807c94ffdc5fcb3b27
+Replay root 33318fcaf625c545c6e41cd0aadaf3aa171ef0288d6c9e706fd0a91124d10ec7
+Kernel replay and standard axioms only confirmed for 423 reported names.
+Full names in replay: 334 public source theorems, 186 mapped, 64 author selections.
 Review queued_cli None
 All 64 author mappings have exact passages and matching metadata.
-author 0 journal declaration checks, 0 exact job matches out of 64
-automatic 0 journal declaration checks, 0 exact job matches out of 15
-All entries 79
+author 64 journal declaration checks, 64 exact job matches out of 64
+automatic 15 journal declaration checks, 15 exact job matches out of 26
+All entries 90
 group	key	journal declaration	verified	result	passage	evidence
-author	active-budget	Obstructions.ScalarSupport.matrix_budget	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/active-budget/evidence
-author	active-minimum	Obstructions.ScalarSupport.matrix_minimum	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/active-minimum/evidence
-author	cancellation	Obstructions.Lengths.cancellation_real	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/cancellation/evidence
-author	catalogue-minimum	Obstructions.Filter.physical_minimum	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/catalogue-minimum/evidence
-author	category-equations	Obstructions.Equations.closed_certificate	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/category-equations/evidence
-author	chart-execution	Obstructions.ScalarChart.execution_iff	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/chart-execution/evidence
-author	comparison-count	Obstructions.Lengths.distinct_comparisons	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/comparison-count/evidence
-author	compatible	Obstructions.Filter.compatible_iff	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/compatible/evidence
-author	coordinate-split	Obstructions.Parity.coordinate_split	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/coordinate-split/evidence
-author	cycle	Obstructions.Tensor.cycle_obstructs	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/cycle/evidence
-author	cycle-erasure	Obstructions.ScalarWalk.finite_reduction	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/cycle-erasure/evidence
-author	descent-closure	Obstructions.Filter.Down.good	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/descent-closure/evidence
-author	descent-paths	Obstructions.Sorting.connected	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/descent-paths/evidence
-author	eight-routes	Obstructions.ScalarSupport.eight_upper	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/eight-routes/evidence
-author	endpoint-local	Obstructions.ScalarChart.endpoint_split	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/endpoint-local/evidence
-author	endpoint-split	Obstructions.Cascade.endpoint_split	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/endpoint-split/evidence
-author	facet-cover	Obstructions.ScalarSupport.selection	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/facet-cover/evidence
-author	facet-minimum	Obstructions.ScalarSupport.minimum_active	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/facet-minimum/evidence
-author	facet-necessity	Obstructions.ScalarSupport.facet_necessary	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/facet-necessity/evidence
-author	finite-factors	Obstructions.Filter.finite_plan	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/finite-factors/evidence
-author	flat-domain	Obstructions.Parity.flat_sink_iff	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/flat-domain/evidence
-author	floor-error	Obstructions.Lengths.floor_error	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/floor-error/evidence
-author	forced-exchange	Obstructions.Cascade.commutes_iff	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/forced-exchange/evidence
-author	future-output	Obstructions.Filter.Execution.future	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/future-output/evidence
-author	generators	Obstructions.ScalarChart.finite_generators	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/generators/evidence
-author	integral-reversal	Obstructions.Cascade.all_paths_iff	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/integral-reversal/evidence
-author	inverse-endpoint	Obstructions.Cascade.target_to_source	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/inverse-endpoint/evidence
-author	levels	Obstructions.Patterns.all_levels	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/levels/evidence
-author	matrix-rows	Obstructions.ScalarChart.normalize	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/matrix-rows/evidence
-author	nested-domain	Obstructions.Parity.nested_sink_iff	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/nested-domain/evidence
-author	no-tensor	Obstructions.Physical.no_tensor	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/no-tensor/evidence
-author	obstruction-supports	Obstructions.Physical.obstruction_supports	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/obstruction-supports/evidence
-author	overlapping-cover	Obstructions.Physical.overlapping_example	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/overlapping-cover/evidence
-author	parity-execution	Obstructions.Parity.execution_iff	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/parity-execution/evidence
-author	parity-scalar	Obstructions.Parity.scalar_split_iff	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/parity-scalar/evidence
-author	parity-separation	Obstructions.Parity.strict_separation	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/parity-separation/evidence
-author	physical-classification	Obstructions.Physical.two_faces_iff	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/physical-classification/evidence
-author	physical-converse	Obstructions.Physical.realize	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/physical-converse/evidence
-author	physical-joint	Obstructions.Physical.joint_iff	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/physical-joint/evidence
-author	physical-plan	Obstructions.ScalarChart.physical_plan	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/physical-plan/evidence
-author	physical-supports	Obstructions.Physical.classification	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/physical-supports/evidence
-author	prime-word	Obstructions.Filter.prime_transport	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/prime-word/evidence
-author	real-scores	Obstructions.Lengths.restriction_iff	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/real-scores/evidence
-author	restriction-supports	Obstructions.ScalarSupport.realize	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/restriction-supports/evidence
-author	route-weight	Obstructions.ScalarChart.uniform_weight	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/route-weight/evidence
-author	scalar-local	Obstructions.ScalarChart.scalar_criterion	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/scalar-local/evidence
-author	scalar-totals	Obstructions.ScalarChart.totals	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/scalar-totals/evidence
-author	sharp-multiples	Obstructions.Cascade.scalar_reach_iff	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/sharp-multiples/evidence
-author	sharp-weights	Obstructions.Physical.sharp_weights	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/sharp-weights/evidence
-author	signed-transport	Obstructions.Filter.signed_transport	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/signed-transport/evidence
-author	suffix-chart	Obstructions.Filter.suffix_chart	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/suffix-chart/evidence
-author	suffix-product	Obstructions.Filter.suffix_product	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/suffix-product/evidence
-author	swap-clock	Obstructions.Parity.no_swap_split	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/swap-clock/evidence
-author	taboo-tests	Obstructions.Patterns.printed_tests	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/taboo-tests/evidence
-author	tensor-deletion	Obstructions.Tensor.witness_iff	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/tensor-deletion/evidence
-author	tensor-products	Obstructions.Lengths.deletion	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/tensor-products/evidence
-author	tie-rounding	Obstructions.Rounding.integer_fit	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/tie-rounding/evidence
-author	two-active	Obstructions.Physical.minimum_two	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/two-active/evidence
-author	unbounded-branches	Obstructions.ScalarSupport.arbitrary_minimum	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/unbounded-branches/evidence
-author	uniform-reversal	Obstructions.Physical.uniform_pairs	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/uniform-reversal/evidence
-author	valuation-order	Obstructions.Filter.valuation_sort	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/valuation-order/evidence
-author	vertex-bound	Obstructions.ScalarSupport.eight_lower	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/vertex-bound/evidence
-author	word-clearing	Obstructions.Filter.uniform_prime	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/word-clearing/evidence
-author	word-weights	Obstructions.Physical.word_weights	no	no direct check	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/word-weights/evidence
+author	active-budget	Obstructions.ScalarSupport.matrix_budget	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/active-budget/evidence
+author	active-minimum	Obstructions.ScalarSupport.matrix_minimum	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/active-minimum/evidence
+author	cancellation	Obstructions.Lengths.cancellation_real	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/cancellation/evidence
+author	catalogue-minimum	Obstructions.Filter.physical_minimum	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/catalogue-minimum/evidence
+author	category-equations	Obstructions.Equations.closed_certificate	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/category-equations/evidence
+author	chart-execution	Obstructions.ScalarChart.execution_iff	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/chart-execution/evidence
+author	comparison-count	Obstructions.Lengths.distinct_comparisons	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/comparison-count/evidence
+author	compatible	Obstructions.Filter.compatible_iff	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/compatible/evidence
+author	coordinate-split	Obstructions.Parity.coordinate_split	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/coordinate-split/evidence
+author	cycle	Obstructions.Tensor.cycle_obstructs	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/cycle/evidence
+author	cycle-erasure	Obstructions.ScalarWalk.finite_reduction	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/cycle-erasure/evidence
+author	descent-closure	Obstructions.Filter.Down.good	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/descent-closure/evidence
+author	descent-paths	Obstructions.Sorting.connected	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/descent-paths/evidence
+author	eight-routes	Obstructions.ScalarSupport.eight_upper	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/eight-routes/evidence
+author	endpoint-local	Obstructions.ScalarChart.endpoint_split	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/endpoint-local/evidence
+author	endpoint-split	Obstructions.Cascade.endpoint_split	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/endpoint-split/evidence
+author	facet-cover	Obstructions.ScalarSupport.selection	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/facet-cover/evidence
+author	facet-minimum	Obstructions.ScalarSupport.minimum_active	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/facet-minimum/evidence
+author	facet-necessity	Obstructions.ScalarSupport.facet_necessary	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/facet-necessity/evidence
+author	finite-factors	Obstructions.Filter.finite_plan	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/finite-factors/evidence
+author	flat-domain	Obstructions.Parity.flat_sink_iff	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/flat-domain/evidence
+author	floor-error	Obstructions.Lengths.floor_error	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/floor-error/evidence
+author	forced-exchange	Obstructions.Cascade.commutes_iff	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/forced-exchange/evidence
+author	future-output	Obstructions.Filter.Execution.future	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/future-output/evidence
+author	generators	Obstructions.ScalarChart.finite_generators	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/generators/evidence
+author	integral-reversal	Obstructions.Cascade.all_paths_iff	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/integral-reversal/evidence
+author	inverse-endpoint	Obstructions.Cascade.target_to_source	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/inverse-endpoint/evidence
+author	levels	Obstructions.Patterns.all_levels	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/levels/evidence
+author	matrix-rows	Obstructions.ScalarChart.normalize	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/matrix-rows/evidence
+author	nested-domain	Obstructions.Parity.nested_sink_iff	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/nested-domain/evidence
+author	no-tensor	Obstructions.Physical.no_tensor	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/no-tensor/evidence
+author	obstruction-supports	Obstructions.Physical.obstruction_supports	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/obstruction-supports/evidence
+author	overlapping-cover	Obstructions.Physical.overlapping_example	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/overlapping-cover/evidence
+author	parity-execution	Obstructions.Parity.execution_iff	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/parity-execution/evidence
+author	parity-scalar	Obstructions.Parity.scalar_split_iff	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/parity-scalar/evidence
+author	parity-separation	Obstructions.Parity.strict_separation	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/parity-separation/evidence
+author	physical-classification	Obstructions.Physical.two_faces_iff	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/physical-classification/evidence
+author	physical-converse	Obstructions.Physical.realize	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/physical-converse/evidence
+author	physical-joint	Obstructions.Physical.joint_iff	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/physical-joint/evidence
+author	physical-plan	Obstructions.ScalarChart.physical_plan	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/physical-plan/evidence
+author	physical-supports	Obstructions.Physical.classification	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/physical-supports/evidence
+author	prime-word	Obstructions.Filter.prime_transport	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/prime-word/evidence
+author	real-scores	Obstructions.Lengths.restriction_iff	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/real-scores/evidence
+author	restriction-supports	Obstructions.ScalarSupport.realize	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/restriction-supports/evidence
+author	route-weight	Obstructions.ScalarChart.uniform_weight	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/route-weight/evidence
+author	scalar-local	Obstructions.ScalarChart.scalar_criterion	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/scalar-local/evidence
+author	scalar-totals	Obstructions.ScalarChart.totals	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/scalar-totals/evidence
+author	sharp-multiples	Obstructions.Cascade.scalar_reach_iff	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/sharp-multiples/evidence
+author	sharp-weights	Obstructions.Physical.sharp_weights	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/sharp-weights/evidence
+author	signed-transport	Obstructions.Filter.signed_transport	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/signed-transport/evidence
+author	suffix-chart	Obstructions.Filter.suffix_chart	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/suffix-chart/evidence
+author	suffix-product	Obstructions.Filter.suffix_product	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/suffix-product/evidence
+author	swap-clock	Obstructions.Parity.no_swap_split	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/swap-clock/evidence
+author	taboo-tests	Obstructions.Patterns.printed_tests	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/taboo-tests/evidence
+author	tensor-deletion	Obstructions.Tensor.witness_iff	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/tensor-deletion/evidence
+author	tensor-products	Obstructions.Lengths.deletion	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/tensor-products/evidence
+author	tie-rounding	Obstructions.Rounding.integer_fit	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/tie-rounding/evidence
+author	two-active	Obstructions.Physical.minimum_two	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/two-active/evidence
+author	unbounded-branches	Obstructions.ScalarSupport.arbitrary_minimum	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/unbounded-branches/evidence
+author	uniform-reversal	Obstructions.Physical.uniform_pairs	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/uniform-reversal/evidence
+author	valuation-order	Obstructions.Filter.valuation_sort	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/valuation-order/evidence
+author	vertex-bound	Obstructions.ScalarSupport.eight_lower	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/vertex-bound/evidence
+author	word-clearing	Obstructions.Filter.uniform_prime	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/word-clearing/evidence
+author	word-weights	Obstructions.Physical.word_weights	yes	direct	exact	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/word-weights/evidence
 automatic	Reach.chart_preserved	Reach.chart_preserved	no	no direct check	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/Reach.chart_preserved/evidence
 automatic	Step.chart_preserved	Step.chart_preserved	no	no direct check	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/Step.chart_preserved/evidence
 automatic	cast_ne_zero	cast_ne_zero	no	no direct check	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/cast_ne_zero/evidence
 automatic	clock_onto	clock_onto	no	no direct check	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/clock_onto/evidence
 automatic	commutes_iff	commutes_iff	no	no direct check	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/commutes_iff/evidence
+automatic	decode_readings	decode_readings	yes	direct	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/decode_readings/evidence
 automatic	endpoint_iff	endpoint_iff	no	no direct check	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/endpoint_iff/evidence
+automatic	good_iff	good_iff	yes	direct	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/good_iff/evidence
 automatic	guard_cast	guard_cast	no	no direct check	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/guard_cast/evidence
 automatic	integral_swap_iff	integral_swap_iff	no	no direct check	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/integral_swap_iff/evidence
+automatic	lead_ne_zero	lead_ne_zero	yes	direct	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/lead_ne_zero/evidence
 automatic	reach_endpoint	reach_endpoint	no	no direct check	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/reach_endpoint/evidence
-automatic	swap_iff	swap_iff	no	no direct check	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/swap_iff/evidence
-automatic	swap_next	swap_next	no	no direct check	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/swap_next/evidence
-automatic	swap_tick	swap_tick	no	no direct check	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/swap_tick/evidence
-automatic	tick_eq	tick_eq	no	no direct check	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/tick_eq/evidence
+automatic	readings_decode	readings_decode	yes	direct	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/readings_decode/evidence
+automatic	readings_eq_iff	readings_eq_iff	yes	direct	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/readings_eq_iff/evidence
+automatic	readings_length	readings_length	yes	direct	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/readings_length/evidence
+automatic	readings_linear	readings_linear	yes	direct	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/readings_linear/evidence
+automatic	row_difference	row_difference	yes	direct	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/row_difference/evidence
+automatic	row_linear	row_linear	yes	direct	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/row_linear/evidence
+automatic	swap_iff	swap_iff	yes	direct	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/swap_iff/evidence
+automatic	swap_next	swap_next	yes	direct	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/swap_next/evidence
+automatic	swap_tick	swap_tick	yes	direct	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/swap_tick/evidence
+automatic	tick_eq	tick_eq	yes	direct	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/tick_eq/evidence
+automatic	transport_comp	transport_comp	yes	direct	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/transport_comp/evidence
+automatic	transport_refl	transport_refl	yes	direct	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/transport_refl/evidence
 automatic	via021_iff	via021_iff	no	no direct check	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/via021_iff/evidence
 automatic	via102_iff	via102_iff	no	no direct check	unavailable	https://certxiv.org/api/v1/papers/certxiv:2612.00183v2/claims/via102_iff/evidence

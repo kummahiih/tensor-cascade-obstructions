@@ -1,7 +1,8 @@
 # Version 2 publication record
 
 The author published [Version 2](https://certxiv.org/abs/certxiv:2612.00183v2)
-on 27 December 2026. The revision is on the original article. The transition
+on 27 December 2026. The exact proof revision earned TCB-0. All 64 author
+mappings and 15 of 26 automatic entries have direct checks. The transition
 from Version 1 is complete. Preserve both editions and the existing branches.
 Keep any later corrections separate until the author requests them.
 

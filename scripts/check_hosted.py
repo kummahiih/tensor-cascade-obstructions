@@ -2,7 +2,7 @@
 """Read only. Compare the public, versioned certXiv evidence with this checkout.
 
 Use python3 scripts/check_hosted.py for a current check. Alternatively supply
---record and --pdf to inspect a previously captured pair of public files.
+--record, --pdf and --report for a previously captured set of public files.
 The individual rows use evidence embedded in the full public JSON response.
 """
 from argparse import ArgumentParser
@@ -10,12 +10,14 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = 'certxiv:2612.00183v2'
 ORIGIN = 'https://certxiv.org'
 JOB = 'job-215d008e2f34'
+REPORT = '/objects/verifications/job-215d008e2f34/2MK2I6TEDVAS3D4BPQJ7CRQE6F/report.json'
 
 
 def fetch(path):
@@ -49,7 +51,39 @@ def is_direct(claim, job):
     return False
 
 
-def inspect(paper, pdf):
+def check_report(job, raw, public, targets):
+    report = json.loads(raw)
+    require(job['report_url'] == REPORT, 'Unexpected report URL')
+    for key in ('status', 'commit_sha', 'merkle_root', 'earned_tcb', 'proof_system'):
+        require(report[key] == job[key], 'Report mismatch in '+key)
+    require(report['status'] == 'verified' and report['earned_tcb'] == 'TCB-0'
+            and report['lean_kernel_replayed'] and report['standard_axioms_only'],
+            'No TCB-0 kernel replay with standard axioms only')
+    inspection = report['inspection']
+    require(inspection['merkle_root'] == job['merkle_root']
+            and not inspection['sorry_hits'] and not inspection['custom_axioms'],
+            'Source inspection')
+    require(job['log_text'].startswith(report['log_text'])
+            and '[lake build] exit 0' in report['log_text']
+            and '[leanchecker] exit 0' in report['log_text'], 'Replay log')
+    names = set(report['checked_theorems'])
+    require(len(names) == len(report['checked_theorems']), 'Duplicate replay names')
+    coverage = (ROOT/'verification/COVERAGE.md').read_text()
+    mapped = set(re.findall(r'^```lean\n(Obstructions\.[^\s]+) :$', coverage, re.MULTILINE))
+    require(len(mapped) == 186 and targets <= mapped <= public <= names,
+            'Mismatch between selected, mapped, public and kernel-checked declarations')
+    auto = {c['claim_key']: c['lean_declaration'] for c in report['claims']
+            if c['verified'] and c['verifier_kind'] == 'lean4-kernel'}
+    require(list(auto.values()) == inspection['lean_theorems'][:15], 'Automatic list')
+    print('Report SHA-256', sha(raw))
+    print('Replay root', job['merkle_root'])
+    print('Kernel replay and standard axioms only confirmed for',len(names),'reported names.')
+    print('Full names in replay:',len(public),'public source theorems,',
+          len(mapped),'mapped,',len(targets),'author selections.')
+    return auto
+
+
+def inspect(paper, pdf, report):
     package = json.loads((ROOT/'verification/revision.json').read_text())
     source = (ROOT/'paper/tensor-cascade-obstructions.tex').read_bytes()
     target = package['source_commit_sha']
@@ -82,10 +116,11 @@ def inspect(paper, pdf):
             (job['commit_sha'] is None and job['status'] != 'verified'), 'Wrong replay SHA')
     require(job['repo_url'] == package['source_repo_url'], 'Wrong replay repository')
     print('Journal replay',JOB,job['status'],'tier',paper['tcb_grade'])
+    auto = check_report(job, report, public, {m['declaration'] for m in maps.values()})
     review = paper['latest_review']
     require(review['version'] == 2, 'Wrong review version')
     print('Review',review['status'],review['composite_score'])
-    counts, matched, results = Counter(), set(), []
+    counts, matched, results, automatic = Counter(), set(), [], {}
     require(len({c['claim_key'] for c in paper['claims']}) == len(paper['claims']),
             'Duplicate claim keys')
     for claim in paper['claims']:
@@ -115,6 +150,8 @@ def inspect(paper, pdf):
         # No suffix matching, no checks inherited from v1, no paper-wide fallback.
         direct = is_direct(claim, job)
         standing = bool(claim['verified'] and claim['evidence_scope']=='declaration')
+        if direct and kind=='automatic':
+            automatic[key] = declaration
         counts[kind]+=1
         counts[kind+' standing']+=int(standing)
         counts[kind+' direct']+=int(direct)
@@ -122,6 +159,7 @@ def inspect(paper, pdf):
                         'direct' if direct else 'no direct check',
                         e['passage_status'],ORIGIN+e['evidence_url']))
     require(matched == set(maps), 'Missing author keys '+str(sorted(set(maps)-matched)))
+    require(automatic == auto, 'Different automatic checks in article and report')
     print('All 64 author mappings have exact passages and matching metadata.')
     for group in ('author','automatic'):
         print(group,counts[group+' standing'],'journal declaration checks,',
@@ -130,13 +168,16 @@ def inspect(paper, pdf):
     print('group\tkey\tjournal declaration\tverified\tresult\tpassage\tevidence')
     for row in sorted(results):
         print(*row,sep='\t')
+    require(counts['author direct'] == len(maps), 'Missing direct author check')
 
 
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--record', type=Path)
     parser.add_argument('--pdf', type=Path)
+    parser.add_argument('--report', type=Path)
     args = parser.parse_args()
     record = args.record.read_bytes() if args.record else fetch('/api/v1/papers/'+EDITION)
     pdf = args.pdf.read_bytes() if args.pdf else fetch('/pdf/'+EDITION+'.pdf')
-    inspect(json.loads(record),pdf)
+    report = args.report.read_bytes() if args.report else fetch(REPORT)
+    inspect(json.loads(record),pdf,report)
