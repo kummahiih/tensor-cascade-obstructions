@@ -1,0 +1,93 @@
+Obstructions.Tensor.cancellation {R C : Type} {t : R × C → Nat} {xs : List (Obstructions.Tensor.Arrow R C)}
+  (h : Obstructions.Tensor.Obstruction t xs) : ¬∃ r c, Obstructions.Tensor.Fits t r c
+Obstructions.Tensor.witness_iff (rows cols : Obstructions.Tensor.I → Prop) :
+  (∃ r c, Obstructions.Tensor.Witness rows cols r c) ↔ (∃ i, ¬rows i) ∨ ∃ j, ¬cols j
+Obstructions.Link.realize {α : Type} (l : List α) (p : α → Nat) (all : ∀ (i : α), i ∈ l)
+  (pr : ∀ (i : α), Obstructions.Scalar.Prime (p i)) (inj : ∀ (i j : α), p i = p j → i = j) (F : (α → Prop) → Prop)
+  (down : ∀ (A B : α → Prop), Obstructions.Link.Sub A B → F B → F A) :
+  ∃ faces,
+    (∀ (B : α → Prop), B ∈ faces ↔ Obstructions.Link.Facet F B) ∧
+      ∀ (S : α → Prop), F S ↔ Obstructions.Transfer.Joint l p faces S
+Obstructions.Link.eight_vertices {V ι : Type} (visits : ι → V → Prop) (ok : V → Obstructions.Link.Level → Prop)
+  (model :
+    ∀ (S : Obstructions.Tensor.I ⊕ Obstructions.Tensor.I → Prop),
+      Obstructions.Link.FitsOn Obstructions.Tensor.table S ↔
+        ∃ q, ∀ (v : V), visits q v → ∀ (j : Obstructions.Tensor.I ⊕ Obstructions.Tensor.I), S j → ok v j) :
+  ∃ f, (∀ (i j : Obstructions.Link.Level), f i = f j → i = j) ∧ ∀ (i j : Obstructions.Link.Level), ok (f i) j ↔ j ≠ i
+Obstructions.Weights.route_iff (charts : List (List Obstructions.Weights.Entry)) (t : Int) :
+  (∀ (es : List Obstructions.Weights.Entry), es ∈ charts → Obstructions.Weights.Clears es t) ↔
+    ↑(Obstructions.Weights.weight charts.flatten) ∣ t
+Obstructions.Routes.totals (qs : List Obstructions.Routes.Route) (t : Int) :
+  Obstructions.Routes.Split qs t ↔ ↑(Obstructions.Scalar.obstruction (List.map Obstructions.Routes.routeWeight qs)) ∣ t
+Obstructions.Routes.local_to_split (qs : List Obstructions.Routes.Route) :
+  Obstructions.Routes.Split qs 1 ↔
+    ∀ (p : Nat), Obstructions.Scalar.Prime p → ∃ q, q ∈ qs ∧ ∃ a, Obstructions.Routes.Admits q a ∧ ¬↑p ∣ a
+Obstructions.Transfer.split_iff_cover {α : Type} (labels : List α) (prime : α → Nat) (all : ∀ (i : α), i ∈ labels)
+  (pr : ∀ (i : α), Obstructions.Scalar.Prime (prime i)) (inj : ∀ (i j : α), prime i = prime j → i = j)
+  (faces : List (α → Prop)) (ne : faces ≠ []) :
+  Obstructions.Scalar.Plan (List.map (Obstructions.Transfer.weight labels prime) faces) 1 ↔
+    ∀ (i : α), ∃ B, B ∈ faces ∧ B i
+Obstructions.Cascade.commutes_iff {a b : Rat} (ha : 1 + a ≠ 0) (hb : 1 + b ≠ 0) (h : b ≠ 0)
+  (f : Rat × Rat → Rat × Rat) : Obstructions.Cascade.Commutes a b f ↔ f = Obstructions.Cascade.swap a b
+Obstructions.Sorting.connected {ok : Obstructions.Sorting.Order → Prop} (hc : Obstructions.Sorting.Closed ok)
+  {xs ys : Obstructions.Sorting.Order} (hp : List.Perm xs ys) (hx : ok xs) (hy : ok ys) :
+  ∃ k, Obstructions.Sorting.Route ok xs ys k ∧ k + List.length xs ≤ List.length xs * List.length xs
+Obstructions.Reversal.two_routes (A B : Nat) (coprime : A.gcd B = 1) :
+  ∃ r s,
+    r + s = 1 ∧
+      ↑B ∣ r ∧
+        ↑A ∣ s ∧
+          ∀ (d : Obstructions.Reversal.Chart),
+            d.a ≠ 0 →
+              d.b ≠ 0 →
+                d.a * ↑B = d.b * ↑A →
+                  d.Endpoints → (d.scale r).Upper ∧ (d.scale s).Lower ∧ d.Recombines (d.scale r) (d.scale s)
+Obstructions.Cascade.all_paths_iff (x t : Obstructions.Cascade.Triple) :
+  Obstructions.Cascade.Reach (2, 3, 10) x (10, 3, 2) t ↔
+    ∃ c b w, x = Obstructions.Cascade.source c b w ∧ t = Obstructions.Cascade.target c b w ∧ (3 ∣ c + b ∨ 2 ∣ b)
+Obstructions.Parity.coordinate_split :
+  Obstructions.Parity.Linear Obstructions.Parity.leftPart ∧
+    Obstructions.Parity.Linear Obstructions.Parity.rightPart ∧
+      Obstructions.Parity.Split Obstructions.Parity.leftPart Obstructions.Parity.rightPart
+Obstructions.Parity.flat_sink_iff (x : Obstructions.Parity.Point) :
+  Obstructions.Parity.Flat Obstructions.Parity.Vertex.source Obstructions.Parity.Vertex.sink x ↔
+    Obstructions.Parity.BothEven x
+Obstructions.Parity.nested_sink_iff (x : Obstructions.Parity.Point) :
+  Obstructions.Parity.Nested Obstructions.Parity.Vertex.source Obstructions.Parity.Vertex.sink x ↔
+    Obstructions.Parity.K x
+Obstructions.Parity.strict_separation :
+  (∀ (x : Obstructions.Parity.Point),
+      Obstructions.Parity.Flat Obstructions.Parity.Vertex.source Obstructions.Parity.Vertex.sink x →
+        Obstructions.Parity.Nested Obstructions.Parity.Vertex.source Obstructions.Parity.Vertex.sink x) ∧
+    Obstructions.Parity.Nested Obstructions.Parity.Vertex.source Obstructions.Parity.Vertex.sink (1, 1) ∧
+      ¬Obstructions.Parity.Flat Obstructions.Parity.Vertex.source Obstructions.Parity.Vertex.sink (1, 1)
+Obstructions.Equations.certificate_iff {R C : Type} (t : R × C → Nat) (l : List (Obstructions.Tensor.Arrow R C)) :
+  Obstructions.Tensor.Obstruction t l ↔
+    Obstructions.Tensor.Balanced l ∧
+      Obstructions.Equations.discard (Obstructions.Equations.requests l) (Obstructions.Equations.order t) =
+          Obstructions.Equations.empty ∧
+        Obstructions.Equations.discard (Obstructions.Equations.rev (Obstructions.Equations.requests l))
+            (Obstructions.Equations.order t) ≠
+          Obstructions.Equations.empty
+Obstructions.Link.necessary {α ι : Type} (F : (α → Prop) → Prop) (support : ι → α → Prop)
+  (model : ∀ (S : α → Prop), F S ↔ ∃ i, Obstructions.Link.Sub S (support i)) {B : α → Prop}
+  (hb : Obstructions.Link.Facet F B) : ∃ i, support i = B
+Obstructions.Link.eight_routes (q : Obstructions.Link.Level → Nat)
+  (prime : ∀ (i : Obstructions.Link.Level), Obstructions.Scalar.Prime (q i))
+  (unique : ∀ (i j : Obstructions.Link.Level), q i = q j → i = j) (S : Obstructions.Link.Level → Prop) :
+  Obstructions.Link.FitsOn Obstructions.Tensor.table S ↔ ∃ i, ∀ (j : Obstructions.Link.Level), S j → ¬q j ∣ q i
+Obstructions.Cascade.endpoint_split {x t : Obstructions.Cascade.Triple} (h : Obstructions.Cascade.Endpoint x t) :
+  Obstructions.Cascade.Via102 (Obstructions.Cascade.scale 3 x) (Obstructions.Cascade.scale 3 t) ∧
+    Obstructions.Cascade.Via021 (Obstructions.Cascade.scale (-2) x) (Obstructions.Cascade.scale (-2) t) ∧
+      Obstructions.Cascade.plus (Obstructions.Cascade.scale 3 x) (Obstructions.Cascade.scale (-2) x) = x ∧
+        Obstructions.Cascade.plus (Obstructions.Cascade.scale 3 t) (Obstructions.Cascade.scale (-2) t) = t
+Obstructions.Cascade.scalar_reach_iff (k : Int) :
+  Obstructions.Cascade.Reach (2, 3, 10) (Obstructions.Cascade.scale k (9, 5, 0)) (10, 3, 2)
+      (Obstructions.Cascade.scale k (3, 1, 0)) ↔
+    3 ∣ k ∨ 2 ∣ k
+Obstructions.Parity.scalar_split_iff (x : Obstructions.Parity.Point) :
+  Obstructions.Parity.ScalarSplit x ↔
+    Obstructions.Parity.Path Obstructions.Parity.Vertex.source Obstructions.Parity.Vertex.merge x
+Obstructions.Parity.no_swap_split {f g : Obstructions.Parity.Point → Obstructions.Parity.Point}
+  (h : Obstructions.Parity.Split f g) :
+  ¬∀ (x : Obstructions.Parity.Point), f (Obstructions.Parity.swap x) = Obstructions.Parity.swap (f x)

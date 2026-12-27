@@ -10,3 +10,4 @@ import Obstructions.Endpoint
 import Obstructions.Basis
 import Obstructions.TwoFaces
 import Obstructions.Rounding
+import Obstructions.Lengths
