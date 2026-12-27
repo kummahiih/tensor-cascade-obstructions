@@ -1,0 +1,39 @@
+# Verification notes for three-section reversal
+
+All declarations below are in `Obstructions.Physical` unless another namespace is given. Source files are under `Obstructions/`. A positive chart has three strictly positive rational odds. A compatible pair consists of two integral register lists read from a common rational state. The fixed scope tests that pair. The uniform scope ranges over every compatible pair with the same odds. Every triple of positive odds has at least one such pair, by setting all three state coordinates to zero.
+
+## Quantifiers and statements
+
+| Passage | Declaration and file | What is proved | Main dependencies |
+|---|---|---|---|
+| Six states of the reversal | `six_orders`, PhysicalWalk.lean | For any rational chart the recursive readings in 012, 210, 102, 120, 021, 201 are respectively the two endpoints, (U,s₂,X), (U,t₂,X), (s₁,V,X), (t₁,V,X). | Descent.row, Basis.readings |
+| Endpoints | `compatible_iff`, PhysicalPairs.lean | For all register lists x,y and odds fixed by d, compatibility in 012 and 210 is equivalent to x,y being the source and target of a chart with those odds and integral endpoints. | Filter.Compatible, triple_readings, endpoints_iff |
+| Stopped-clock behavior | `future`, PhysicalPairs.lean | Every successful walk at positive odds preserves the full output function for each rational input stream. | Walk.execution, Filter.Execution.future |
+| Shortest physical words | `shortest`, PhysicalPairs.lean | Each named itinerary has length three. Every successful itinerary has length at least three. | first_order, Filter.Adj |
+| Integral unsplit reversal | `integral_iff`, PhysicalWalk.lean | For each positive chart with integral endpoints, a finite integral walk exists iff U or V is integral. | first_up, first_down, up_iff, down_iff |
+| Exact scalar multiples | `word_weights`, PhysicalSplit.lean | For each such chart and integer k, the upper word carries k iff den(U) divides k, the lower iff den(V) divides k, and some walk carries k iff one of these divisibilities holds. | integral_iff, integral_mul_iff, carries_iff |
+| Uniform reversal | `uniform_pairs`, PhysicalPairs.lean | For every coprime A,B there exist signed r,s with r+s=1, B dividing r and A dividing s, such that for every positive chart with aB=bA and every compatible pair x,y the two physical words carry B,A and r,s respectively. The signed endpoint lists add back to x,y. | uniform_reversal, compatible_iff, recombine_lists |
+| Existence of reduced odds | `for_positive_odds`, PhysicalSplit.lean | Given a,b positive rational, there are positive coprime A,B with aB=bA and one choice of signed r,s working for all positive c and every compatible chart. | reduced_ratio, uniform_reversal |
+| Sharp factors | `sharp_weights`, PhysicalSplit.lean | For every positive coprime A,B the chart of TwoFaces.witness attains both factors exactly, even for signed multiples and arbitrary detours. | witness_denominators, word_weights |
+| Numerical integral reversal | `numerical_reversal`, PhysicalRat.lean | For arbitrary integral triples x,t at odds 2,3,10, a finite integral walk exists iff x,t have the stated c,b,w forms and 3 divides c+b or 2 divides b. Every compatible pair admits signed transport by 3 and −2 with both endpoint sums correct. | Cascade.all_paths_iff, Cascade.endpoint_split |
+| Numerical obstruction | `sharp_example`, PhysicalRat.lean | The pair (9,5,0) and (3,1,0) is compatible, obstructed at scale one, has the signed split, and admits transport at scale k iff 3 or 2 divides k. | Cascade.obstruction, Cascade.scalar_reach_iff |
+| Numerical local tests | `obstruction_values`, `obstruction_supports`, Physical.lean | U=23/3 and V=3/2 for this pair. In either scope, for each prime q the upper word works iff q differs from 3 and the lower iff q differs from 2. | exact_local_words, denominators_dvd |
+| Minimum active branch count | `minimum_two`, Physical.lean | In each scope the displayed plan works with two active terms and every valid finite plan of signed total one has at least two active terms. Repeated words and zero terms are allowed. | word_weights, denominators_dvd, sum_active |
+| Bridge from order tests | `joint_iff`, Physical.lean | For any family of positive integral-endpoint charts and any set of primes, one physical itinerary passing for the whole family exists iff a route passes the simultaneous TwoFaces tests. | admits_iff, TwoFaces.joint_iff |
+| Classification | `classification`, Physical.lean | For every positive chart with integral endpoints, every prime assignment and either scope, the two word supports cover all labels and feasible restrictions are exactly subsets of either support. | supports_iff, admits_iff, reduced_ratio, TwoFaces.covers |
+| Converse | `realize`, Physical.lean | For every exhaustive finite list of labels, injective prime assignment and two subsets covering all labels, one positive chart and one integral endpoint pair realize the prescribed two word supports and downward closure simultaneously in both scopes. | TwoFaces.realize, supports_iff, classification |
+| Full equivalence | `two_faces_iff`, Physical.lean | For that finite prime assignment, either scope and any proposed family, a physical realization exists iff the family is the union of the two power sets of a cover. | classification, realize |
+| Overlapping cover | `overlapping_example`, Physical.lean | At 2,3,14 the given pair has U=17/3 and V=3/2. Both words pass at 5 and no word passes simultaneously at 2 and 3, in either scope. | sharp_weights, exact_local_words, admits_iff |
+| Facets and tensor exclusion | `facet_bound`, `no_tensor`, Physical.lean | Every maximal feasible set equals one of the two word supports. No assignment of test primes realizes exactly the fitting restrictions of the specified 4 × 4 table in either scope. | classification, Tensor.realizable_iff, Tensor.not_realizable |
+
+## Interpretation of the walk quantifier
+
+An itinerary is the list of successive orders after 012. The inductive predicate `Walk` checks the current registers at every step and at the final order. Its step constructor performs one actual `Obstructions.Filter.Exchange`, using the stopped-clock rational state map. A walk can revisit any order. The three labels are distinct even when numerical odds coincide. Hence each next order fixes the exchanged position. In `Admits` the itinerary is chosen before the chart and its register tests. The proof of `admits_iff` extracts the common first order, so its disjunction is outside the state and prime quantifiers. This also handles empty tests. The classification imposes no strictness or distinctness condition on the two supports.
+
+The result concerns reversal on three labelled sections. It makes no claim that the same bound holds in longer cascades.
+
+## Supplemental arithmetic diagnostics
+
+Run `python3 scripts/check_examples.py --certificates` from the repository root. The standard-library script applies each forced exchange using exact fractions on all twelve directed edges of each reversal hexagon. For the primes 2, 3, 5, 7 and 11 it checked all 243 ordered covers, including coincident and empty supports, and all 7,776 resulting subset tests by graph search. It also checked the signed example and all eight deletion score witnesses.
+
+The optional certificate scan is a computational diagnostic outside the Lean proofs. It generated 24,024 standard tableaux of shape 4 × 4 by successive corner additions. Of those, 6,876 avoided the 64 distinct comparison systems arising from 96 oriented placements of the three patterns in `Obstructions/Patterns.lean`. Among those survivors, the scan found 216 with two disjoint transversals whose sorted ranks are strictly ordered coordinate by coordinate. Each such pair gives four balanced arrows since each transversal uses every row and column once. The scan does not decide the remaining cases or establish a realizability count.

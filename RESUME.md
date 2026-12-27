@@ -1,12 +1,11 @@
-# Version 2 proof checkpoint
+# Version 2 manuscript checkpoint
 
-The proof sources have been assembled on revision/v2. No merge or publication.
-Run `bash check.sh` with Lean 4.34.0. Use the public SHA of this proof
-checkpoint when citing the formalization. The manuscript at this point
-still corresponds to PR 2. Subsequent packaging will cite this commit.
-
-Local incremental build and compiled audit passed for 35 project modules
-and 327 public source theorems. A clean checkout, fresh replay, publication
-source and PDF, response, claim validation and author preview still need to
-be recorded. [The historical audit](verification/HISTORY.md) distinguishes
-the published v1 evidence. No hosted certificate is asserted for v2.
+Work continues on revision/v2. No merge or publication. Use public proof
+commit 1f69d037058f404563d5ff8e2a9de0ca997c7285 for the journal and the
+paper. Its GitHub Actions replay succeeded. A local replay is in progress.
+The source, bibliography, publication PDF, compiled index and diagnostics
+are in this checkpoint. The first 66 records in scripts/claims.tsv are an
+inventory. Complete supplemental records, generate up to 64 direct checks
+including all surviving keys, update the review response and README, save
+clean replay evidence and validate the release before the author handoff.
+[History](verification/HISTORY.md) distinguishes the two v1 checks.
