@@ -1,6 +1,6 @@
 # Verification record · Version 2
 
-27 December 2026 · [Article](https://certxiv.org/abs/certxiv:2612.00183v1) · [Review response](../paper/REVISION.md)
+27 December 2026 · [Published article](https://certxiv.org/abs/certxiv:2612.00183v2) · [Hosted verification](HOSTED.md) · [Review response](../paper/REVISION.md)
 
 ## Local proof check
 
@@ -102,17 +102,14 @@ only prepares and checks the controls. It [passed an offline browser test](form-
 on the public revision HTML retrieved on 27 December. The fields also
 validated against the ReviseRequestPreview schema from the
 [API specification](https://certxiv.org/api/openapi.json). This check
-did not use the authenticated preview service. To restore the fields in a fresh
-browser on a machine with Python Playwright and its Chromium installed,
-run `python3 scripts/prepare_form.py` from the package checkout. The
-author handles access, the agreement and the final button. Closing the
-browser loses unsubmitted edits.
+did not use the authenticated preview service. The helper is preserved
+for reproducibility. The author completed publication. Its fields refer
+to the transition from Version 1 to Version 2.
 
 The [journal instructions](https://certxiv.org/submit) describe a root
 Lean 4 project, compiled modules, dependency inspection and kernel
 replay. The [claim specification](https://certxiv.org/developers#author-claims)
-permits 64 mappings and requires exact passages and names. The project
-requests TCB-0. Downloading Mathlib, runner resources, the journal's
-interpretation of the bibliography and its own per-name check results
-remain subject to the hosted run. No Version 2 result has been issued.
+permits 64 mappings and requires exact passages and names.
+The [Version 2 verification record](HOSTED.md) covers the journal's
+replay, declaration checks, citation matching and review status.
 The [history](HISTORY.md) reports only the earlier edition.

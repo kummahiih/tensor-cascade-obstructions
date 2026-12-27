@@ -27,10 +27,10 @@ sections require three branches remains open.
 
 ## Status and immutable inputs
 
-[Version 1](https://certxiv.org/abs/certxiv:2612.00183v1) has a hosted
-TCB-0 result. Its [historical record](verification/HISTORY.md) distinguishes
-15 individual automatic checks from the 23 author mappings. Version 2 is
-prepared for author submission. It has no hosted replay or new review yet.
+[Version 2](https://certxiv.org/abs/certxiv:2612.00183v2) was published
+on 27 December 2026. The [hosted verification record](verification/HOSTED.md)
+separates the kernel replay from checks for each registered declaration.
+The [historical record](verification/HISTORY.md) covers Version 1.
 
 | Input | Snapshot |
 |---|---|
@@ -66,8 +66,8 @@ The [correspondence](verification/COVERAGE.md) links 186 entries to exact
 source passages and compiled types. It includes all twelve numbered
 results, the transitions between them and the surviving keys from
 Version 1. The [64 mappings](paper/claims.json) selected for the journal
-use 64 distinct full declaration names. Selection requests a check.
-Actual outcomes will be available only after the journal runs its replay.
+use 64 distinct full declaration names. See the [individual outcomes](verification/hosted-checks.log)
+and [journal evidence](https://certxiv.org/abs/certxiv:2612.00183v2#claims-heading).
 
 | Topic | Main proofs | Further detail |
 |---|---|---|

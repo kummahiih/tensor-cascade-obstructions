@@ -1,0 +1,16 @@
+key	v1 ID	compiled name	file	line	also registered as
+tick_eq	9553	Obstructions.Cascade.tick_eq	Obstructions/Cascade.lean	15	—
+swap_tick	9554	Obstructions.Cascade.swap_tick	Obstructions/Cascade.lean	18	—
+swap_next	9555	Obstructions.Cascade.swap_next	Obstructions/Cascade.lean	31	—
+swap_iff	9556	Obstructions.Cascade.swap_iff	Obstructions/Cascade.lean	55	—
+clock_onto	9557	Obstructions.Cascade.clock_onto	Obstructions/Cascade.lean	61	—
+commutes_iff	9558	Obstructions.Cascade.commutes_iff	Obstructions/Cascade.lean	72	forced-exchange
+cast_ne_zero	9559	_private.Obstructions.Cascade.0.Obstructions.Cascade.cast_ne_zero	Obstructions/Cascade.lean	95	—
+integral_swap_iff	9560	Obstructions.Cascade.integral_swap_iff	Obstructions/Cascade.lean	98	—
+guard_cast	9561	_private.Obstructions.Cascade.0.Obstructions.Cascade.guard_cast	Obstructions/Cascade.lean	126	—
+Step.chart_preserved	9562	Obstructions.Cascade.Step.chart_preserved	Obstructions/Cascade.lean	132	—
+Reach.chart_preserved	9563	Obstructions.Cascade.Reach.chart_preserved	Obstructions/Cascade.lean	150	—
+reach_endpoint	9564	Obstructions.Cascade.reach_endpoint	Obstructions/Cascade.lean	162	—
+endpoint_iff	9565	Obstructions.Cascade.endpoint_iff	Obstructions/Cascade.lean	174	—
+via102_iff	9566	Obstructions.Cascade.via102_iff	Obstructions/Cascade.lean	201	—
+via021_iff	9567	Obstructions.Cascade.via021_iff	Obstructions/Cascade.lean	213	—

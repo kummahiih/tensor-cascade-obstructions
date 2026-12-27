@@ -125,7 +125,7 @@ put('# Version 2 claim correspondence\n')
 put(f'All {len(rows)} entries below resolve in the [compiled index](declarations.jsonl) at '
     f'[the citation commit]({meta["source_repo_url"]}/tree/{sha}). '
     f'The 64 rows marked **Direct** are selected for the [revision form](../paper/claims.json). '
-    'Other rows record supporting results in this repository. All individual journal checks for this edition are pending. '
+    'Other rows record supporting results in this repository. See the [hosted record](HOSTED.md) for individual journal outcomes. '
     'The status column records the local proof audit. No mathematical gap is identified within the hypotheses printed for a row.\n')
 put('Passages link to the exact source lines. Byte ranges are zero-based, end exclusive, UTF-8. '
     'Each entry gives its mathematical reading, assumptions, prerequisites and the compiled Lean type with explicit quantifiers. '
