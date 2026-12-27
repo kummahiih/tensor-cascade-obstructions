@@ -1,0 +1,146 @@
++ git rev-parse HEAD
+4f97313daf4a30ddcd1b557a48491f3ec37b88ab
++ git status --porcelain
++ lean --version
+Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
++ lake --version
+Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)
++ git -C .lake/packages/mathlib rev-parse HEAD
+5ed2965256430c3649e86755f9576b54eca72435
++ sha256sum -c PROOFS.sha256
+Obstructions.lean: OK
+Obstructions/Basis.lean: OK
+Obstructions/Cascade.lean: OK
+Obstructions/Descent.lean: OK
+Obstructions/Endpoint.lean: OK
+Obstructions/Equations.lean: OK
+Obstructions/FilterClock.lean: OK
+Obstructions/FilterExtras.lean: OK
+Obstructions/FilterGuard.lean: OK
+Obstructions/FilterMinimum.lean: OK
+Obstructions/FilterPolynomial.lean: OK
+Obstructions/FilterRoutes.lean: OK
+Obstructions/FilterSort.lean: OK
+Obstructions/FilterSplit.lean: OK
+Obstructions/Lengths.lean: OK
+Obstructions/Link.lean: OK
+Obstructions/Parity.lean: OK
+Obstructions/Patterns.lean: OK
+Obstructions/Physical.lean: OK
+Obstructions/PhysicalPairs.lean: OK
+Obstructions/PhysicalRat.lean: OK
+Obstructions/PhysicalSplit.lean: OK
+Obstructions/PhysicalWalk.lean: OK
+Obstructions/Reversal.lean: OK
+Obstructions/Rounding.lean: OK
+Obstructions/Routes.lean: OK
+Obstructions/Scalar.lean: OK
+Obstructions/ScalarChart.lean: OK
+Obstructions/ScalarMinimum.lean: OK
+Obstructions/ScalarPlans.lean: OK
+Obstructions/ScalarSupport.lean: OK
+Obstructions/ScalarWalk.lean: OK
+Obstructions/Sorting.lean: OK
+Obstructions/Tensor.lean: OK
+Obstructions/Transfer.lean: OK
+Obstructions/TwoFaces.lean: OK
+Obstructions/Weights.lean: OK
+check.sh: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+scripts/Audit.lean: OK
++ lake build
+✔ [1/19] Built Obstructions.Scalar (872ms)
+✔ [2/19] Built Obstructions.Weights (620ms)
+✔ [3/19] Built Obstructions.Tensor (2.1s)
+✔ [4/19] Built Obstructions.Sorting (609ms)
+✔ [5/19] Built Obstructions.Parity (1.4s)
+✔ [7/19] Built Obstructions.Reversal (1.2s)
+✔ [8/19] Built Obstructions.Cascade (2.8s)
+✔ [9/19] Built Obstructions.Transfer (696ms)
+✔ [10/19] Built Obstructions.Routes (696ms)
+✔ [11/19] Built Obstructions.Equations (551ms)
+✔ [12/19] Built Obstructions.Rounding (651ms)
+✔ [13/19] Built Obstructions.Link (569ms)
+✔ [14/19] Built Obstructions.Descent (827ms)
+✔ [15/19] Built Obstructions.Endpoint (660ms)
+✔ [16/94] Built Obstructions.TwoFaces (877ms)
+✔ [17/94] Built Obstructions.Patterns (1.3s)
+✔ [1129/1337] Built Obstructions.Basis (776ms)
+✔ [1974/1996] Built Obstructions.PhysicalRat (641ms)
+✔ [1976/1996] Built Obstructions.FilterClock (722ms)
+✔ [1977/1996] Built Obstructions.ScalarWalk (435ms)
+✔ [1978/1996] Built Obstructions.PhysicalWalk (619ms)
+✔ [1980/1996] Built Obstructions.FilterPolynomial (606ms)
+✔ [1981/1996] Built Obstructions.FilterRoutes (856ms)
+✔ [1982/1996] Built Obstructions.FilterSort (734ms)
+✔ [1983/1996] Built Obstructions.ScalarChart (885ms)
+✔ [1984/1996] Built Obstructions.PhysicalSplit (538ms)
+✔ [1985/1996] Built Obstructions.FilterSplit (844ms)
+✔ [1986/1996] Built Obstructions.ScalarPlans (664ms)
+✔ [1987/1996] Built Obstructions.PhysicalPairs (792ms)
+✔ [1988/1996] Built Obstructions.FilterExtras (1.5s)
+✔ [1989/1996] Built Obstructions.Lengths (4.2s)
+✔ [1990/1996] Built Obstructions.FilterGuard (590ms)
+✔ [1991/1996] Built Obstructions.ScalarSupport (1.2s)
+✔ [1992/1996] Built Obstructions.Physical (1.9s)
+✔ [1993/1996] Built Obstructions.ScalarMinimum (1.3s)
+✔ [1994/1996] Built Obstructions.FilterMinimum (617ms)
+✔ [1995/1996] Built Obstructions (2.8s)
+Build completed successfully (1996 jobs).
++ lake env lean scripts/Audit.lean
+Checked 1810 declarations from 37 project modules, including 1075 theorem constants.
+Found 334 public source theorems.
++ bash check.sh
+Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+Obstructions.lean: OK
+Obstructions/Basis.lean: OK
+Obstructions/Cascade.lean: OK
+Obstructions/Descent.lean: OK
+Obstructions/Endpoint.lean: OK
+Obstructions/Equations.lean: OK
+Obstructions/FilterClock.lean: OK
+Obstructions/FilterExtras.lean: OK
+Obstructions/FilterGuard.lean: OK
+Obstructions/FilterMinimum.lean: OK
+Obstructions/FilterPolynomial.lean: OK
+Obstructions/FilterRoutes.lean: OK
+Obstructions/FilterSort.lean: OK
+Obstructions/FilterSplit.lean: OK
+Obstructions/Lengths.lean: OK
+Obstructions/Link.lean: OK
+Obstructions/Parity.lean: OK
+Obstructions/Patterns.lean: OK
+Obstructions/Physical.lean: OK
+Obstructions/PhysicalPairs.lean: OK
+Obstructions/PhysicalRat.lean: OK
+Obstructions/PhysicalSplit.lean: OK
+Obstructions/PhysicalWalk.lean: OK
+Obstructions/Reversal.lean: OK
+Obstructions/Rounding.lean: OK
+Obstructions/Routes.lean: OK
+Obstructions/Scalar.lean: OK
+Obstructions/ScalarChart.lean: OK
+Obstructions/ScalarMinimum.lean: OK
+Obstructions/ScalarPlans.lean: OK
+Obstructions/ScalarSupport.lean: OK
+Obstructions/ScalarWalk.lean: OK
+Obstructions/Sorting.lean: OK
+Obstructions/Tensor.lean: OK
+Obstructions/Transfer.lean: OK
+Obstructions/TwoFaces.lean: OK
+Obstructions/Weights.lean: OK
+check.sh: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+scripts/Audit.lean: OK
+Build completed successfully (1996 jobs).
+Checked 1810 declarations from 37 project modules, including 1075 theorem constants.
+Found 334 public source theorems.
+replaying Obstructions with --fresh
++ git diff --exit-code
++ git status --porcelain
++ set +x
+All commands completed with exit 0.
