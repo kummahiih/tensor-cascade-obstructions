@@ -962,8 +962,8 @@ but no three-section reversal realization. This comparison concerns
 joint feasibility alone. Adding transported states does not produce
 factor lengths for the tensor table.
 
-For a fixed finite catalogue of longer cascade routes, the minimum
-branch count, when finite, is the least number of weights with gcd one.
+For a fixed finite catalogue of longer cascade routes, test each word on every compatible pair. A positive multiplier always works by clearing the denominators of the exchanges successively. Every admissible multiplier is divisible by the least positive one, since a nonzero remainder would work as well.
+These least multipliers are the word weights. As in Section~\ref{sec:scalar}, the minimum branch count, when finite, is the least number of weights with gcd one.
 Can any pair of orders on four or more sections require three branches?
 The unrestricted graphs in Section~\ref{sec:scalar} leave this question
 open.
@@ -1011,6 +1011,7 @@ Theorem~\ref{thm:diamond} and the clock &
 Proposition~\ref{prop:twofaces} &
 \code{Physical.joint\_iff}, \code{Physical.two\_faces\_iff}\newline
 \code{Physical.realize}, \code{Physical.no\_tensor}\\
+Longer catalogues & \code{Filter.clears\_iff\_run}, \code{Filter.physical\_minimum}\\
 \bottomrule
 \end{tabular}
 \caption{The public statements range from positive lengths and invertible
@@ -1032,18 +1033,18 @@ Historical comparisons and the interpretation of hardware are outside
 the kernel statements.
 
 \subsection{Replaying the proofs}
-The following public commit fixes all proof sources and the dependency
-manifest for Version 2.
+This public commit fixes the proof sources and dependency manifest
+for Version~2.
 \begin{center}
-\href{https://github.com/kummahiih/tensor-cascade-obstructions/tree/1f69d037058f404563d5ff8e2a9de0ca997c7285}{\texttt{github.com/kummahiih/tensor-cascade-obstructions}}\\
-{\small\texttt{1f69d037058f404563d5ff8e2a9de0ca997c7285}}
+\href{https://github.com/kummahiih/tensor-cascade-obstructions/tree/4f97313daf4a30ddcd1b557a48491f3ec37b88ab}{\texttt{github.com/kummahiih/tensor-cascade-obstructions}}\\
+{\small\texttt{4f97313daf4a30ddcd1b557a48491f3ec37b88ab}}
 \end{center}
 Run \code{bash check.sh} at that commit. It checks \code{PROOFS.sha256},
 obtains the required Mathlib cache if needed, builds the root module,
 audits every project declaration and runs
 \code{lake env leanchecker -v -{}-fresh Obstructions}.
-The local audit found 327 public source theorems among 1,780 declarations
-in 35 project modules. It permits only \code{propext}, \code{Classical.choice}
+The local audit found 334 public source theorems among 1,810 declarations
+in 37 project modules. It permits only \code{propext}, \code{Classical.choice}
 and \code{Quot.sound} as axiom dependencies.
 
 The edition containing this PDF uses the same proof checksums.

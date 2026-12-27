@@ -1,9 +1,8 @@
-# Version 2 proof checkpoint
+# Version 2 publication files
 
-Use the public commit containing FilterGuard and FilterMinimum as the
-proof snapshot on revision/v2. It builds and audits locally with Lean 4.34.0.
-The compiled audit covers 1,810 constants, including 1,075 theorem constants
-and 334 public source theorems, in 37 project modules. The paper in this
-snapshot still cites the prior proof checkpoint. Update that reference,
-rebuild the PDF, record clean replay and validate the maps before handoff.
-There has been no publication, merge or Version 2 hosted certificate.
+Proof snapshot 4f97313daf4a30ddcd1b557a48491f3ec37b88ab. Use this SHA for
+the journal replay. Use the commit containing this note for the PDF.
+The PDF was rebuilt and all 15 pages inspected after adding the
+arbitrary-length catalogue theorem. Continue with the coverage map,
+clean replay record, package validation and author handoff. No merge,
+publication, or hosted Version 2 result.
