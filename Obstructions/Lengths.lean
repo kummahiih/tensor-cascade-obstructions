@@ -1,3 +1,5 @@
+import Obstructions.Patterns
+import Obstructions.Link
 import Obstructions.Rounding
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
@@ -134,5 +136,49 @@ theorem cancellation_real [Fintype R] [Fintype C] {t : R × C → ℕ}
   rintro ⟨_,_,hp⟩
   obtain ⟨r,c,_,_,fit⟩ := of_products hp
   exact cancellation h ⟨r,c,fit⟩
+
+/-- Removing the sign convention does not change feasibility. -/
+theorem arbitrary_scores (t : R × C → ℕ) (rows : Set R) (cols : Set C)
+    (hr : rows.Finite) (hc : cols.Finite) :
+    (∃ u v, ProductOrder (fun x : rows × cols => t (x.1, x.2)) u v) ↔
+    ∃ r c, Fits t r c rows cols := by
+  constructor
+  · intro h
+    obtain ⟨r,c,_,_,fit⟩ := (restriction_iff t rows cols hr hc).mp h
+    exact ⟨r,c,fit⟩
+  · rintro ⟨r,c,fit⟩
+    have e : Fits (fun x : rows × cols => t (x.1,x.2)) (fun i => r i) (fun j => c j) :=
+      fun i j k l _ _ _ _ => fit _ _ _ _ i.property j.property k.property l.property
+    exact ⟨_,_,of_scores e⟩
+
+theorem deletion (rows cols : Set I) :
+    (∃ u v, ProductOrder (fun x : rows × cols => table (x.1, x.2)) u v) ↔
+      (∃ r c, Witness rows cols r c) := by
+  exact (arbitrary_scores table rows cols (Set.toFinite _) (Set.toFinite _)).trans
+    ((realizable_iff rows cols).trans (witness_iff rows cols).symm)
+
+/-- Every obstruction has at least four distinct ordered pairs, even if
+weights are represented by repetitions. This bound is attained. -/
+theorem distinct_comparisons :
+    Obstruction table cycle ∧ cycle.toFinset.card = 4 ∧
+    ∀ l, Obstruction table l → 4 ≤ l.toFinset.card := by
+  refine ⟨cycle_obstructs, by decide +kernel, fun l h => ?_⟩
+  let f := fun x : Arrow I I => x.1.1
+  have full : l.toFinset.image f = Finset.univ := by
+    apply Finset.eq_univ_of_forall
+    intro i
+    obtain ⟨x,hx,e⟩ := List.mem_map.mp ((Patterns.all_levels h).1 i)
+    exact Finset.mem_image.mpr ⟨x,List.mem_toFinset.mpr hx,e⟩
+  have le : (l.toFinset.image f).card ≤ l.toFinset.card := Finset.card_image_le
+  rw [full] at le
+  exact le
+
+theorem disjoint_arrows :
+    (cycle.map Prod.fst).Nodup ∧ (cycle.map Prod.snd).Nodup ∧
+    (∀ x ∈ cycle.map Prod.fst, x ∉ cycle.map Prod.snd) ∧
+    (∀ x ∈ cycle, table x.1 < table x.2) := by
+  simp only [cycle, List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil,
+    false_implies, implies_true, and_true]
+  decide +kernel
 
 end Obstructions.Lengths

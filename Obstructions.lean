@@ -16,4 +16,5 @@ import Obstructions.FilterPolynomial
 import Obstructions.FilterSplit
 import Obstructions.Physical
 import Obstructions.ScalarPlans
-import Obstructions.ScalarSupport
+import Obstructions.ScalarMinimum
+import Obstructions.FilterExtras

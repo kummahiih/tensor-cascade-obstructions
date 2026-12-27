@@ -197,4 +197,61 @@ theorem eight_upper (r : Level → Nat) (prime : ∀ i, Prime (r i))
     FitsOn Tensor.table A ↔ Works r (fun i => Nat.zero_lt_of_lt (prime i).1) r A :=
   (eight_routes r prime unique A).trans (works_iff _ _ r prime A).symm
 
+/-- For one coordinate, testing the single state 1 is already uniform on ℤ. -/
+theorem unit_iff (P : V → Iso 1) (q : List V) {r : Nat} (hr : Prime r) :
+    AtPrime P (· = fun _ => 1) q r ↔ AtPrime P integers q r := by
+  constructor
+  · intro test w hw v hv i
+    obtain ⟨k,hk⟩ := (integer_iff _).mp hw 0
+    have e : w = scale k (fun _ => 1) := by
+      funext j
+      have z : j = 0 := by omega
+      simp only [scale, Rat.mul_one, z, hk]
+    rw [e,act_scale,scale]
+    have hi : Descent.Local r k := by
+      rw [Descent.local_iff, Rat.den_intCast]
+      exact fun h => (Nat.ne_of_gt hr.1) (Nat.eq_one_of_dvd_one h)
+    exact hi.mul hr (test _ rfl v hv i)
+  · rintro test w rfl
+    exact test _ ((integer_iff _).mpr (fun _ => ⟨1,by simp⟩))
+
+theorem facet_necessary (edge : V → V → Prop) (s t : V) (F : (α → Prop) → Prop)
+    (test : List V → α → Prop)
+    (model : ∀ A, F A ↔ ∃ q, Walk edge s t q ∧ Sub A (test q))
+    {B} (hb : Facet F B) : ∃ q, Walk edge s t q ∧ test q = B := by
+  obtain ⟨q,hq,h⟩ := (model B).mp hb.1
+  have full := (model (test q)).mpr ⟨q,hq,fun _ => id⟩
+  exact ⟨q,hq,funext (fun i => propext ⟨hb.2 _ full h i,h i⟩)⟩
+
+include pr inj in
+theorem proper_upper (A : α → Prop) :
+    (∃ i, ¬ A i) ↔ Works p (fun i => Nat.zero_lt_of_lt (pr i).1) p A := by
+  rw [works_iff _ _ p pr]
+  constructor
+  · rintro ⟨i,hi⟩
+    refine ⟨i,fun j hj h => ?_⟩
+    have e := ((pr i).2 _ h).resolve_left (Nat.ne_of_gt (pr j).1)
+    exact hi (inj j i e ▸ hj)
+  · rintro ⟨i,h⟩
+    exact ⟨i,fun hi => h i hi (Nat.dvd_refl _)⟩
+
+theorem proper_lower (edge : V → V → Prop) (s t : V) (ok : V → α → Prop)
+    (source_ok : ∀ i, ok s i) (sink_ok : ∀ i, ok t i)
+    (model : ∀ A : α → Prop, (∃ i, ¬ A i) ↔
+      ∃ q, Walk edge s t q ∧ ∀ v ∈ q, ∀ i, A i → ok v i) :
+    ∃ f : α → V, (∀ i j, f i = f j → i = j) ∧
+      (∀ i, f i ≠ s ∧ f i ≠ t) ∧ ∀ i j, ok (f i) j ↔ i ≠ j := by
+  let Q := {q // Walk edge s t q}
+  have miss (i : α) : ∃ q : Q, ∀ v ∈ q.val, ∀ j, j ≠ i → ok v j := by
+    obtain ⟨q,hq,h⟩ := (model (· ≠ i)).mp ⟨i,fun h => h rfl⟩
+    exact ⟨⟨q,hq⟩,h⟩
+  have fail : ¬∃ q : Q, ∀ v ∈ q.val, ∀ j, ok v j := by
+    rintro ⟨q,hq⟩
+    obtain ⟨_,h⟩ := (model (fun _ => True)).mpr ⟨_,q.property,fun v hv j _ => hq v hv j⟩
+    exact h trivial
+  obtain ⟨f,hi,hs⟩ := distinct_vertices (fun (q : Q) v => v ∈ q.val) ok miss fail
+  refine ⟨f,hi,fun i => ?_,fun i j => (hs i j).trans ne_comm⟩
+  have bad : ¬ ok (f i) i := fun h => (hs i i).mp h rfl
+  exact ⟨fun e => bad (e.symm ▸ source_ok i), fun e => bad (e.symm ▸ sink_ok i)⟩
+
 end Obstructions.ScalarSupport
