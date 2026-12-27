@@ -1,0 +1,9 @@
+Selected lines from https://github.com/kummahiih/tensor-cascade-obstructions/actions/runs/52111793686/job/161136283502
+Verified workflow conclusion via GitHub API: success
+2026-12-27T12:56:28.7319984Z 4f97313daf4a30ddcd1b557a48491f3ec37b88ab
+2026-12-27T12:56:28.7608656Z 4f97313daf4a30ddcd1b557a48491f3ec37b88ab
+2026-12-27T12:56:42.0576742Z Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+2026-12-27T12:58:08.4255583Z Build completed successfully (1996 jobs).
+2026-12-27T12:58:10.8799412Z Checked 1810 declarations from 37 project modules, including 1075 theorem constants.
+2026-12-27T12:58:10.8800722Z Found 334 public source theorems.
+2026-12-27T13:02:33.7654176Z replaying Obstructions with --fresh

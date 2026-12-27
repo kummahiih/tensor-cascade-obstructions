@@ -21,3 +21,9 @@ kernel log, axiom report and per-claim evidence. Count direct matches for
 the 64 named author keys independently from any automatic entries. Report
 any missing or misidentified declarations and distinguish a scan, queued
 replay and completed replay. Never infer Version 2's grade from Version 1.
+
+For a new local session with the package checked out, the
+[restoration script](scripts/prepare_form.py) uses Python Playwright with
+Chromium to populate and read back the form, including the PDF. It contains
+no step that sends an email code, checks the agreement or publishes.
+See the [offline regression result](verification/form-test.log).
