@@ -4,10 +4,14 @@ Continue on revision/v2, based on the unmerged PR 2 tip. See
 [the historical audit](verification/HISTORY.md). Version 1 remains the
 only published edition observed. No submission or agreement has been made.
 
-The first new proof is Obstructions/Lengths.lean. Run `lake exe cache get Mathlib/Analysis/SpecialFunctions/Log/Basic.lean` and `lake build` using
-Lean 4.34.0 and the pinned Mathlib 4.34.0. The source compiled locally.
+Run `bash check.sh` with Lean 4.34.0. The dependency manifest pins Mathlib
+4.34.0. The first workflow used a cache file path relative to the wrong
+checkout. This revision uses the module name. The declaration audit now
+avoids a notation conflict with Mathlib. Set OBSTRUCTIONS_TYPES to a file
+path to export every public theorem type and its axioms.
 
-Remaining work includes integrating the graph, cascade and reversal proofs,
-checking the printed tableau tests, revising the paper and response, generating
-the full claim inventory, auditing every module from a clean checkout, freezing
-the proof commit, and preparing the revision for author approval.
+The integrated proofs cover real lengths, printed patterns, arbitrary
+matrix charts, cycle reduction, valuation sorting, initialized transport,
+sharp reversal and classification. Remaining work includes the scalar
+minimum, further parity checks, manuscript and response, exact claim
+inventory, clean build and fresh replay, proof freeze, and author preview.

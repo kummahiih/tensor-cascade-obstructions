@@ -11,3 +11,9 @@ import Obstructions.Basis
 import Obstructions.TwoFaces
 import Obstructions.Rounding
 import Obstructions.Lengths
+import Obstructions.Patterns
+import Obstructions.FilterPolynomial
+import Obstructions.FilterSplit
+import Obstructions.Physical
+import Obstructions.ScalarPlans
+import Obstructions.ScalarSupport

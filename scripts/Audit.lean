@@ -3,6 +3,7 @@ import Lean.Elab.Command
 import Lean.DeclarationRange
 import Lean.ProjFns
 import Lean.Util.CollectAxioms
+import Lean.PrettyPrinter
 
 /- Check the project's compiled constants, regardless of the namespaces or syntax
    used to introduce them. Run from the repository root after building Obstructions. -/
@@ -11,7 +12,7 @@ open Lean
 private def projectModules : IO NameSet := do
   let mut modules : NameSet := {}
   for file in ← System.FilePath.walkDir "." (fun dir =>
-      pure (![".git", ".lake"].contains (dir.fileName.getD ""))) do
+      pure (!([".git", ".lake"].contains (dir.fileName.getD "")))) do
     unless file.extension == some "lean" do continue
     let parts := (file.withExtension "").components.dropWhile (· == ".")
     if parts == ["scripts", "Audit"] then continue
@@ -28,6 +29,7 @@ run_cmd do
       throwError "Imported project module {mod} has no source file"
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
   let mut declared : NameSet := {}
+  let mut rows : Array Json := #[]
   let mut checked := 0
   let mut proofs := 0
   for mod in modules do
@@ -38,7 +40,8 @@ run_cmd do
       let n := ci.name
       unless (env.find? n).isSome do
         throwError "Missing compiled declaration {n} in {mod}"
-      let extra := (← collectAxioms n).filter (!allowed.contains ·)
+      let axioms ← collectAxioms n
+      let extra := axioms.filter (!allowed.contains ·)
       unless extra.isEmpty do
         throwError "Unexpected axioms in {mod}, declaration {n}: {extra}"
       checked := checked + 1
@@ -48,7 +51,15 @@ run_cmd do
         proofs := proofs + 1
         if !isPrivateName n && !env.isProjectionFn n && (← findDeclarationRangesCore? n).isSome then
           declared := declared.insert n
+          let ty ← Lean.Elab.Command.liftTermElabM do
+            withOptions (fun o => (o.setBool `pp.fullNames true).setBool `pp.piBinderTypes true) do
+              return (← Lean.PrettyPrinter.ppExpr ci.type).pretty 115
+          rows := rows.push (Json.mkObj [("name", toJson n.toString),
+            ("module", toJson mod.toString), ("type", toJson ty),
+            ("axioms", toJson (axioms.map Name.toString))])
   unless declared.size >= 110 do
     throwError "Found {declared.size} public source theorems, fewer than the 110 in v1"
+  if let some path ← IO.getEnv "OBSTRUCTIONS_TYPES" then
+    IO.FS.writeFile path (String.join (rows.toList.map fun row => row.compress ++ "\n"))
   IO.println s!"Checked {checked} declarations from {modules.size} project modules, including {proofs} theorem constants."
   IO.println s!"Found {declared.size} public source theorems."
