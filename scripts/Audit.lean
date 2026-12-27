@@ -57,7 +57,7 @@ run_cmd do
           rows := rows.push (Json.mkObj [("name", toJson n.toString),
             ("module", toJson mod.toString), ("type", toJson ty),
             ("axioms", toJson (axioms.map Name.toString))])
-  unless declared.size >= 324 do
+  unless declared.size >= 334 do
     throwError "Found {declared.size} public source theorems, below the v2 coverage floor"
   if let some path ← IO.getEnv "OBSTRUCTIONS_TYPES" then
     IO.FS.writeFile path (String.join (rows.toList.map fun row => row.compress ++ "\n"))

@@ -18,3 +18,5 @@ import Obstructions.Physical
 import Obstructions.ScalarPlans
 import Obstructions.ScalarMinimum
 import Obstructions.FilterExtras
+import Obstructions.FilterGuard
+import Obstructions.FilterMinimum

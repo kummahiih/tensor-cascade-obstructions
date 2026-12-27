@@ -1,11 +1,9 @@
-# Version 2 manuscript checkpoint
+# Version 2 proof checkpoint
 
-Work continues on revision/v2. No merge or publication. Use public proof
-commit 1f69d037058f404563d5ff8e2a9de0ca997c7285 for the journal and the
-paper. Its GitHub Actions replay succeeded. A local replay is in progress.
-The source, bibliography, publication PDF, compiled index and diagnostics
-are in this checkpoint. The first 66 records in scripts/claims.tsv are an
-inventory. Complete supplemental records, generate up to 64 direct checks
-including all surviving keys, update the review response and README, save
-clean replay evidence and validate the release before the author handoff.
-[History](verification/HISTORY.md) distinguishes the two v1 checks.
+Use the public commit containing FilterGuard and FilterMinimum as the
+proof snapshot on revision/v2. It builds and audits locally with Lean 4.34.0.
+The compiled audit covers 1,810 constants, including 1,075 theorem constants
+and 334 public source theorems, in 37 project modules. The paper in this
+snapshot still cites the prior proof checkpoint. Update that reference,
+rebuild the PDF, record clean replay and validate the maps before handoff.
+There has been no publication, merge or Version 2 hosted certificate.
